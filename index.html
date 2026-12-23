@@ -9,8 +9,9 @@
 <meta property="og:title" content="mars.">
 <meta property="og:description" content="LL.B · Builder · Mars Ai Assistant 🔥">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8c4 10-8 14-14 24C28 45 24 58 30 74c5 13 16 18 20 18s15-5 20-18c6-16 2-29-6-42C58 22 46 18 50 8z' fill='%23d9a441'/%3E%3C/svg%3E">
+<!-- PORTFOLIO VERSION (Mars, 2026-12-23): header pill shows "Portfolio V1.50"; EVERY future change/edit bumps it +0.10 (next edit = V1.60, then V1.70...). Label-only rename stayed V1.50. -->
 <!-- RELEASE VERSION: bump ?v= on fonts.css/assets.js/vendor.js EVERY release, or phones serve stale cached assets against new HTML (Harvest bug, 2026-12-23). -->
-<link rel="stylesheet" href="fonts.css?v=20261223-v7">
+<link rel="stylesheet" href="fonts.css?v=20261223-v8">
 <style>
 :root{
   --blue:#0057d9; --blue2:#0a6cff; --deep:#003d99; --cream:#f7f2e7; --paper:#fbf8f1;
@@ -407,7 +408,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 <header>
   <div class="hdr-left">
     <a class="logo" href="#hero" aria-label="Mars home"><b>m</b>.</a>
-    <span class="ver">Mars v1.50</span>
+    <span class="ver">Portfolio V1.50</span>
   </div>
   <a class="pill" href="https://t.me/zevax" target="_blank" rel="noopener">Say hello <span class="arr">↗</span></a>
 </header>
@@ -706,8 +707,8 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 </section>
 </main>
 
-<script src="assets.js?v=20261223-v7"></script>
-<script src="vendor.js?v=20261223-v7"></script>
+<script src="assets.js?v=20261223-v8"></script>
+<script src="vendor.js?v=20261223-v8"></script>
 <script>
 (function(){
   "use strict";
@@ -741,7 +742,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     function(img){ return !assetFor(img); });
   if(missing){
     var retry = document.createElement("script");
-    retry.src = "assets.js?v=20261223-v7&retry=" + Date.now();
+    retry.src = "assets.js?v=20261223-v8&retry=" + Date.now();
     retry.onload = function(){
       document.querySelectorAll("img[data-asset]").forEach(function(img){
         if(img.hasAttribute("data-eager") || img.getAttribute("fetchpriority") === "high") assign(img);
