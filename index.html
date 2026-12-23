@@ -10,7 +10,7 @@
 <meta property="og:description" content="LL.B · Builder · Mars Ai Assistant 🔥">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8c4 10-8 14-14 24C28 45 24 58 30 74c5 13 16 18 20 18s15-5 20-18c6-16 2-29-6-42C58 22 46 18 50 8z' fill='%23d9a441'/%3E%3C/svg%3E">
 <!-- RELEASE VERSION: bump ?v= on fonts.css/assets.js/vendor.js EVERY release, or phones serve stale cached assets against new HTML (Harvest bug, 2026-12-23). -->
-<link rel="stylesheet" href="fonts.css?v=20261223-v3">
+<link rel="stylesheet" href="fonts.css?v=20261223-v4">
 <style>
 :root{
   --blue:#0057d9; --blue2:#0a6cff; --deep:#003d99; --cream:#f7f2e7; --paper:#fbf8f1;
@@ -479,10 +479,10 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     <p class="micro reveal">Off the clock</p>
     <h2 class="reveal d1" style="margin-top:12px">Leaves in the air,<br>boots on the <span class="script">ground.</span></h2>
     <div class="game-card reveal d2">
-      <div><span>Now playing</span><b>PUBG Mobile</b><span>Regular drops · Mobile only</span></div>
+      <div><span>Hobby</span><b>Video Games</b><span>PUBG Mobile · Counter-Strike 2 · Euro Truck Simulator 2 · Pragmata</span></div>
       <div class="orb" aria-hidden="true">◎</div>
     </div>
-    <p class="body reveal d3" style="margin-top:18px">More hobbies and favourites join this scene as Mars shares them.</p>
+    <p class="body reveal d3" style="margin-top:18px">Off the clock, Mars is dropping into Erangel, holding angles in CS2, or hauling cargo across Europe.</p>
   </div>
 </section>
 
@@ -504,10 +504,12 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
       <details class="reveal d1"><summary>How do I reach Mars?</summary>
         <p>On Telegram at <a href="https://t.me/zevax" target="_blank" rel="noopener"><u>@zevax</u></a>,
            or through the channel <a href="https://t.me/nmb_xD" target="_blank" rel="noopener"><u>N M B Universe</u></a>.</p></details>
-      <details class="reveal"><summary>Favourite movie?</summary>
-        <p><span class="soon">Mars will fill this in…</span></p></details>
-      <details class="reveal d1"><summary>Favourite series?</summary>
-        <p><span class="soon">Coming with the next update…</span></p></details>
+      <details class="reveal"><summary>Favourite movies?</summary>
+        <p>Inglourious Basterds · The Shawshank Redemption · Man of Steel</p></details>
+      <details class="reveal d1"><summary>Favourite TV shows?</summary>
+        <p>Money Heist · Smallville · Better Call Saul · Breaking Bad · Stranger Things · Code of Law</p></details>
+      <details class="reveal"><summary>Hobbies &amp; games?</summary>
+        <p>Video games — PUBG Mobile, Counter-Strike 2, Euro Truck Simulator 2 and Pragmata.</p></details>
     </div>
   </div>
 </section>
@@ -589,8 +591,8 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 </section>
 </main>
 
-<script src="assets.js?v=20261223-v3"></script>
-<script src="vendor.js?v=20261223-v3"></script>
+<script src="assets.js?v=20261223-v4"></script>
+<script src="vendor.js?v=20261223-v4"></script>
 <script>
 (function(){
   "use strict";
@@ -624,7 +626,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     function(img){ return !assetFor(img); });
   if(missing){
     var retry = document.createElement("script");
-    retry.src = "assets.js?v=20261223-v3&retry=" + Date.now();
+    retry.src = "assets.js?v=20261223-v4&retry=" + Date.now();
     retry.onload = function(){
       document.querySelectorAll("img[data-asset]").forEach(function(img){
         if(img.hasAttribute("data-eager") || img.getAttribute("fetchpriority") === "high") assign(img);
