@@ -213,7 +213,34 @@ details .soon{font-family:var(--script);font-size:27px;color:#ffe2a1}
 .glass span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.88}
 .glass .arr{font-size:20px}
 
-/* 13 final */
+
+/* 13 harvest — walk under the tree, pick the pear */
+#harvest{padding:0;min-height:100svh;background:var(--blue)}
+#harvest .bg{object-position:50% 50%}
+#harvest .veil{background:linear-gradient(180deg,rgba(0,42,112,.55),transparent 34%),linear-gradient(0deg,rgba(0,40,110,.34),transparent 30%)}
+#harvest .fg{position:absolute;z-index:2;top:-6%;left:-12%;width:124%;height:36%;object-fit:cover;object-position:50% 0;
+  opacity:.16;filter:blur(1.5px) saturate(1.1);pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.harvest-copy{position:absolute;z-index:6;left:22px;top:calc(96px + env(safe-area-inset-top));max-width:60vw;color:#fff}
+.harvest-copy h2{margin-top:12px;font-size:clamp(40px,11vw,92px);text-shadow:0 2px 30px rgba(0,35,95,.65)}
+.harvest-copy .body{margin-top:16px;max-width:32ch;text-shadow:0 1px 14px rgba(0,35,95,.85)}
+.harvest-copy .micro{text-shadow:0 1px 12px rgba(0,35,95,.9)}
+.picker-wrap{position:absolute;z-index:4;left:-19px;bottom:8svh;height:62svh;aspect-ratio:597/1000;transform-origin:50% 94%;will-change:transform}
+.picker-wrap img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,35,95,.35))}
+.picker-wrap .shadow{position:absolute;left:16%;right:4%;bottom:-8px;height:26px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(30,45,20,.5),transparent 70%)}
+.pear-halo{position:absolute;z-index:3;left:calc(68% - 95px);top:calc(23.5svh - 42px);width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,120,.85),rgba(255,190,70,.32) 45%,transparent 70%);opacity:0;pointer-events:none}
+.pear-drop{position:absolute;z-index:5;left:calc(68% - 37px);top:23.5svh;width:74px;transform-origin:50% 0;will-change:transform;
+  filter:drop-shadow(0 14px 18px rgba(0,35,95,.4))}
+.pear-drop svg{display:block;width:100%;height:auto;overflow:visible}
+.burst{position:absolute;z-index:6;left:68%;top:calc(23.5svh + 52px);pointer-events:none}
+.burst i{position:absolute;width:13px;height:8px;border-radius:80% 0 80% 0;opacity:0;background:#7fae3f}
+.burst i:nth-child(3n){background:var(--gold)}
+.burst i:nth-child(3n+1){background:#4d7c2a}
+#harvest .tick{right:22px;bottom:calc(16px + env(safe-area-inset-bottom))}
+
+/* 14 final */
 #final{text-align:center;align-items:center}
 #final .bg{object-position:50% 45%}
 #final .veil{background:linear-gradient(180deg,rgba(0,45,120,.42),rgba(0,55,150,.16) 45%,rgba(0,40,110,.66) 98%)}
@@ -247,6 +274,13 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   #contact .figure{left:-6%;width:46%;height:88%}
   .game-card{max-width:620px}
   #counter{left:34px}
+
+  #harvest .bg{object-position:50% 50%}
+  .harvest-copy{left:6vw;top:32svh;max-width:36vw}
+  .picker-wrap{left:43.4vw;bottom:6svh;height:64svh}
+  .pear-drop{left:calc(64% - 46px);top:30svh;width:92px}
+  .pear-halo{left:calc(64% - 120px);top:calc(30svh - 55px);width:240px;height:240px}
+  .burst{left:64%;top:calc(30svh + 64px)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -267,7 +301,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <a class="logo" href="#hero" aria-label="Mars home"><b>m</b>.</a>
   <a class="pill" href="https://t.me/zevax" target="_blank" rel="noopener">Say hello <span class="arr">↗</span></a>
 </header>
-<div id="counter">01 / 13</div>
+<div id="counter">01 / 14</div>
 
 <main>
 <!-- 1 HERO -->
@@ -477,7 +511,48 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   </div>
 </section>
 
-<!-- 13 FINAL -->
+
+<!-- 13 HARVEST — walk under the tree, pick the pear -->
+<section class="scene" id="harvest" data-particles="leaves">
+  <img class="bg" data-asset="tree" data-harvest-bg alt="Golden pear tree canopy framing a blue sky above marble steps" loading="lazy">
+  <div class="veil"></div>
+  <img class="fg" data-asset="canopy" data-harvest-fg alt="" loading="lazy" aria-hidden="true">
+  <div class="pear-halo" aria-hidden="true"></div>
+  <div class="picker-wrap" aria-hidden="true">
+    <div class="shadow"></div>
+    <img data-asset="picker" alt="" loading="lazy" width="597" height="1000">
+  </div>
+  <div class="pear-drop" aria-hidden="true">
+    <svg viewBox="0 0 100 132" role="img" aria-label="Golden pear">
+      <defs>
+        <radialGradient id="pearGold" cx="36%" cy="30%" r="85%">
+          <stop offset="0%" stop-color="#ffe9ad"/><stop offset="42%" stop-color="#eec25e"/>
+          <stop offset="78%" stop-color="#d9a441"/><stop offset="100%" stop-color="#a8741f"/>
+        </radialGradient>
+      </defs>
+      <path d="M52 26 C50 14 56 6 66 2" fill="none" stroke="#6b4a1e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M54 18 C66 6 84 6 92 12 C84 24 66 27 54 18 Z" fill="#4d7c2a"/>
+      <path d="M54 18 C68 14 80 12 90 12" fill="none" stroke="#33531a" stroke-width="2"/>
+      <path d="M50 24 C42 24 38 34 36 46 C30 62 24 76 27 94 C30 114 40 126 50 126 C60 126 70 114 73 94 C76 76 70 62 64 46 C62 34 58 24 50 24 Z" fill="url(#pearGold)"/>
+      <ellipse cx="40" cy="72" rx="7" ry="17" fill="#fff3cf" opacity=".55" transform="rotate(-14 40 72)"/>
+      <g fill="#9a6c1c" opacity=".5">
+        <circle cx="58" cy="88" r="1.6"/><circle cx="46" cy="104" r="1.4"/><circle cx="63" cy="108" r="1.5"/>
+        <circle cx="52" cy="70" r="1.3"/><circle cx="66" cy="76" r="1.2"/>
+      </g>
+      <ellipse cx="50" cy="122" rx="4" ry="2.4" fill="#7a5514"/>
+    </svg>
+  </div>
+  <div class="burst" aria-hidden="true"></div>
+  <div class="harvest-copy">
+    <p class="micro">The harvest</p>
+    <h2>Grown, then<br><span class="script">gathered.</span></h2>
+    <p class="body">Mars picks what he grows — every bot, app and idea,
+      gathered by hand when it is ripe.</p>
+  </div>
+  <span class="tick">03 — THE HARVEST</span>
+</section>
+
+<!-- 14 FINAL -->
 <section class="scene" id="final" data-particles="stars">
   <img class="bg" data-asset="canopy" data-parallax alt="Golden pears framing a blue sky" loading="lazy">
   <div class="veil"></div>
@@ -504,8 +579,9 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 
   /* --- lazy scene artwork (data URIs from assets.js) --- */
   function assetFor(img){
-    var key = img.dataset.asset + (wide.matches ? "W" : "P");
-    return (window.MARS_ASSETS || {})[key] || "";
+    var all = window.MARS_ASSETS || {};
+    if(all[img.dataset.asset]) return all[img.dataset.asset];
+    return all[img.dataset.asset + (wide.matches ? "W" : "P")] || "";
   }
   var imgIO = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
@@ -567,6 +643,50 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     document.querySelectorAll("[data-parallax]").forEach(function(img){
       gsap.fromTo(img, {yPercent: -4}, {yPercent: 4, ease: "none",
         scrollTrigger: {trigger: img.closest(".scene"), start: "top bottom", end: "bottom top", scrub: .8}});
+    });
+
+    /* harvest: walk under the tree, reach, pick the pear */
+    var burst = document.querySelector("#harvest .burst");
+    var leafSpans = [];
+    if(burst){
+      var dirs = [[-90,-70],[-60,-110],[-20,-130],[30,-120],[75,-95],[105,-45],[115,15],[80,60],
+                  [35,95],[-15,110],[-70,80],[-110,25],[-120,-30],[55,-140]];
+      dirs.forEach(function(d){
+        var i = document.createElement("i");
+        i.dataset.dx = d[0]; i.dataset.dy = d[1];
+        burst.appendChild(i); leafSpans.push(i);
+      });
+    }
+    var harvestTl = gsap.timeline({
+      scrollTrigger: {trigger: "#harvest", start: "top top", end: "+=175%",
+        pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true}
+    });
+    harvestTl
+      .fromTo(".picker-wrap", {x: function(){ return -innerWidth * .98; }, rotation: 0},
+        {x: 0, duration: 3.2, ease: "power1.inOut"}, 0)
+      .to(".picker-wrap img", {y: -9, duration: .4, repeat: 7, yoyo: true, ease: "sine.inOut"}, 0)
+      .to(".picker-wrap", {rotation: 1.3, duration: .4, repeat: 7, yoyo: true, ease: "sine.inOut"}, 0)
+      .fromTo("[data-harvest-bg]", {scale: 1.1, xPercent: 2}, {scale: 1.02, xPercent: 0, duration: 10, ease: "none"}, 0)
+      .fromTo("[data-harvest-fg]", {xPercent: -3}, {xPercent: 3, duration: 10, ease: "none"}, 0)
+      .to(".picker-wrap", {y: -12, rotation: -1.4, duration: .9, ease: "power2.out"}, 3.2)
+      .fromTo(".pear-drop", {rotation: -4}, {rotation: 5, duration: .9, ease: "sine.inOut"}, 3.2)
+      .fromTo(".pear-halo", {opacity: 0, scale: .6}, {opacity: .95, scale: 1.15, duration: .9, ease: "power2.out"}, 3.2)
+      .to(".pear-drop", {scale: 1.07, y: 7, rotation: 2, duration: .45, ease: "power2.out"}, 4.15)
+      .to(".pear-drop", {y: function(){ return innerHeight * .045; }, rotation: -3, duration: .65, ease: "power2.in"}, 4.65)
+      .to(".picker-wrap", {y: 7, rotation: -.6, duration: .65, ease: "power2.in"}, 4.65)
+      .to(".pear-drop", {y: "-=15", rotation: 2, duration: .38, ease: "power2.out"}, 5.3)
+      .to(".pear-drop", {y: "+=12", rotation: 0, scale: 1, duration: .55, ease: "bounce.out"}, 5.68)
+      .to(".picker-wrap", {y: 0, rotation: 0, duration: .9, ease: "elastic.out(1,.55)"}, 5.3)
+      .fromTo(".harvest-copy", {opacity: 0, y: 38}, {opacity: 1, y: 0, duration: 1.5, ease: "power3.out"}, 5.9)
+      .to(".pear-halo", {opacity: .35, scale: 1, duration: 1.6, ease: "power2.out"}, 6.2)
+      .to(".pear-drop", {rotation: -2, duration: 1.4, ease: "sine.inOut"}, 7.4)
+      .to(".pear-drop", {rotation: 1, duration: 1.2, ease: "sine.inOut"}, 8.8)
+      .to({}, {duration: .6}, 9.4);
+    leafSpans.forEach(function(span, i){
+      harvestTl.fromTo(span, {x: 0, y: 0, opacity: 0, rotation: 0},
+        {x: +span.dataset.dx, y: +span.dataset.dy, opacity: 1,
+         rotation: 160 + i * 47, duration: 1.15, ease: "power2.out"}, 4.65 + i * .035)
+        .to(span, {y: "+=46", opacity: 0, duration: .9, ease: "power1.in"}, 5.85 + i * .035);
     });
     /* arch mask reveals */
     document.querySelectorAll(".arch img, .pear-plan img").forEach(function(img){
