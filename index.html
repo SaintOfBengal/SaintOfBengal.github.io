@@ -10,7 +10,7 @@
 <meta property="og:description" content="LL.B · Builder · Mars Ai Assistant 🔥">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8c4 10-8 14-14 24C28 45 24 58 30 74c5 13 16 18 20 18s15-5 20-18c6-16 2-29-6-42C58 22 46 18 50 8z' fill='%23d9a441'/%3E%3C/svg%3E">
 <!-- RELEASE VERSION: bump ?v= on fonts.css/assets.js/vendor.js EVERY release, or phones serve stale cached assets against new HTML (Harvest bug, 2026-12-23). -->
-<link rel="stylesheet" href="fonts.css?v=20261223-v6">
+<link rel="stylesheet" href="fonts.css?v=20261223-v7">
 <style>
 :root{
   --blue:#0057d9; --blue2:#0a6cff; --deep:#003d99; --cream:#f7f2e7; --paper:#fbf8f1;
@@ -29,13 +29,19 @@ a{color:inherit;text-decoration:none}
 header{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;
   padding:calc(14px + env(safe-area-inset-top)) 18px 10px;pointer-events:none}
 header>*{pointer-events:auto}
-.logo{font-family:var(--serif);font-size:26px;line-height:1;color:#fff;transition:color .45s ease}
+.logo{font-family:var(--serif);font-size:26px;line-height:1;color:#fff;transition:color .45s ease;text-shadow:0 1px 12px rgba(0,30,90,.55)}
 /* light scenes (cream/parchment): chrome turns ink — mix-blend inside the fixed
    header's stacking context never blended with the page, leaving white-on-cream */
-body.on-light .logo,body.on-light #counter{color:var(--ink)}
+body.on-light .logo,body.on-light #counter{color:var(--ink);text-shadow:none}
 body.on-light .frame i{background:rgba(16,20,24,.4)}
 body.on-light .frame b{color:var(--ink)}
 .logo b{font-weight:500}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.ver{font-size:10px;letter-spacing:.14em;font-weight:700;color:#fff;
+  background:rgba(0,25,70,.38);border:1px solid rgba(255,255,255,.4);border-radius:999px;
+  padding:5px 10px 5px 12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  text-shadow:0 1px 6px rgba(0,25,70,.6);transition:color .45s ease,background .45s ease,border-color .45s ease}
+body.on-light .ver{color:var(--ink);background:rgba(255,252,244,.55);border-color:rgba(16,20,24,.35);text-shadow:none}
 .pill{display:inline-flex;align-items:center;gap:7px;background:#0a0a0a;color:#fff;border-radius:999px;
   padding:9px 16px;font-size:10px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;
   transition:transform .35s cubic-bezier(.2,.9,.2,1),background .3s}
@@ -69,9 +75,13 @@ h2{font-size:clamp(42px,11.5vw,96px)}
 .lede{font-family:var(--serif);font-size:clamp(19px,5.2vw,26px);font-weight:400;line-height:1.35;max-width:34ch}
 .body{font-size:13.5px;line-height:1.75;max-width:44ch;opacity:.94}
 .rule{width:56px;height:1px;background:currentColor;opacity:.6;margin:22px 0}
-.reveal{opacity:0;transform:translate3d(0,28px,0);will-change:opacity,transform;transition:opacity .9s ease,transform 1s cubic-bezier(.16,.84,.24,1)}
+/* content is visible by default (progressive enhancement): JS adds .pre
+   only to below-fold elements, so a fast fling / delayed or blocked JS can
+   never leave a scene blank (scene 13 blue-screen, 2026-12-23) */
+.reveal{will-change:opacity,transform;transition:opacity .55s ease,transform .7s cubic-bezier(.16,.84,.24,1)}
+.reveal.pre{opacity:0;transform:translate3d(0,28px,0)}
 .reveal.in{opacity:1;transform:none}
-.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .chip{border:1px solid currentColor;border-radius:999px;padding:8px 14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
 .cloud{position:absolute;z-index:2;width:150px;height:52px;border-radius:999px;opacity:.95;
@@ -88,10 +98,10 @@ h2{font-size:clamp(42px,11.5vw,96px)}
 /* 1 hero */
 #hero{padding:0;justify-content:flex-end;min-height:100svh}
 #hero .bg{object-position:72% 50%}
-#hero .veil{background:linear-gradient(90deg,rgba(0,45,120,.42),transparent 62%),linear-gradient(180deg,rgba(0,61,153,.34),transparent 34%,transparent 46%,rgba(0,45,120,.78) 92%)}
+#hero .veil{background:linear-gradient(90deg,rgba(0,34,96,.62),rgba(0,34,96,.22) 56%,transparent 78%),linear-gradient(180deg,rgba(0,45,120,.42),transparent 32%,transparent 42%,rgba(0,30,88,.88) 94%)}
 #hero .inner{padding:0 22px calc(74px + env(safe-area-inset-bottom))}
-#hero .micro,#hero .lede{text-shadow:0 1px 14px rgba(0,35,95,.8)}
-#hero h1{max-width:9ch;text-shadow:0 2px 34px rgba(0,40,110,.45)}
+#hero .micro,#hero .lede{text-shadow:0 1px 10px rgba(0,25,75,.95),0 0 26px rgba(0,25,75,.55)}
+#hero h1{max-width:9ch;text-shadow:0 2px 16px rgba(0,28,84,.8),0 0 46px rgba(0,28,84,.5)}
 #hero .lede{margin-top:30px}
 #hero .cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
 .ghost{display:inline-flex;padding:9px 16px;border:1px solid rgba(255,255,255,.75);border-radius:999px;
@@ -161,6 +171,7 @@ h2{font-size:clamp(42px,11.5vw,96px)}
 /* 8 builder */
 #miniapp{justify-content:flex-start}
 #miniapp .bg{object-position:42% 55%}
+#miniapp h2,#miniapp .body{text-shadow:0 1px 14px rgba(0,28,84,.85)}
 #miniapp .veil{background:linear-gradient(180deg,rgba(0,42,112,.80),rgba(0,42,112,.34) 52%,rgba(0,35,95,.42) 96%)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
 .tabs span{background:rgba(0,38,105,.62);border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(6px);
@@ -172,8 +183,9 @@ h2{font-size:clamp(42px,11.5vw,96px)}
   repeating-linear-gradient(0deg,transparent 0 47px,rgba(120,90,40,.10) 47px 48px),
   repeating-linear-gradient(90deg,transparent 0 47px,rgba(120,90,40,.10) 47px 48px),
   linear-gradient(160deg,#f3ead6,#e9dcbf);color:var(--ink)}
-#journey .micro{color:#8a6a25}
-.pear-plan{width:min(205px,56vw);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:26px auto;
+#journey .micro{color:#75581a}
+#journey h2{color:#14100a}
+.pear-plan{width:min(182px,52vw);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:26px auto;
   border:1px solid rgba(120,90,40,.5);outline:10px solid rgba(255,255,255,.35);box-shadow:0 30px 60px rgba(90,65,15,.3)}
 .pear-plan img{width:100%;height:100%;object-fit:cover;object-position:30% 48%;transform:scale(1.7)}
 .steps{display:grid;gap:0;border-top:1px solid rgba(120,90,40,.4);margin-top:10px}
@@ -185,11 +197,12 @@ h2{font-size:clamp(42px,11.5vw,96px)}
   white-space:nowrap;padding-left:4px}
 .steps>div>div{min-width:0}
 .steps b{font-family:var(--serif);font-weight:500;font-size:25px;display:block;white-space:nowrap;line-height:1.15}
-.steps p{font-size:13px;line-height:1.65;opacity:.82;margin-top:4px}
+.steps p{font-size:13px;line-height:1.65;opacity:.92;margin-top:4px}
 
 /* 10 games */
 #games{justify-content:flex-end}
 #games .bg{object-position:78% 45%}
+#games h2,#games .body{text-shadow:0 1px 14px rgba(0,28,84,.85)}
 #games .veil{background:linear-gradient(180deg,rgba(0,45,120,.30),transparent 42%,rgba(0,35,95,.80) 95%)}
 .game-card{margin-top:28px;border:1px solid rgba(255,255,255,.5);background:rgba(0,45,120,.42);backdrop-filter:blur(8px);
   border-radius:22px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:18px}
@@ -209,7 +222,8 @@ h2{font-size:clamp(42px,11.5vw,96px)}
 .username{position:relative;display:inline-block;margin-top:26px;padding:10px 4px;overflow:visible;
   font-family:var(--sans);font-weight:800;letter-spacing:.01em;line-height:1;
   font-size:clamp(38px,11.4vw,88px);color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.7)}
-.username .ch{display:inline-block;opacity:0;transform:translateY(26px) rotate(4deg);filter:blur(6px)}
+.username .ch{display:inline-block}
+.username.armed:not(.in) .ch{opacity:0;transform:translateY(26px) rotate(4deg);filter:blur(6px)}
 .username.in .ch{animation:ch-in .72s cubic-bezier(.16,.84,.24,1) forwards;animation-delay:calc(var(--i)*.075s)}
 @keyframes ch-in{to{opacity:1;transform:none;filter:blur(0)}}
 .username .x{position:relative;color:#ff8a2a;text-shadow:0 0 18px rgba(255,138,42,.95),0 0 44px rgba(255,122,26,.55)}
@@ -270,8 +284,11 @@ details .soon{font-family:var(--script);font-size:27px;color:#ffe2a1}
 
 /* 12 contact */
 #contact{background:linear-gradient(180deg,var(--blue2),var(--blue) 55%,var(--deep));justify-content:flex-start}
-#contact .figure{position:absolute;left:-24%;bottom:0;width:88%;height:62%;object-fit:cover;object-position:78% 30%;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%);opacity:.5}
+#contact .figure{position:absolute;left:-24%;bottom:0;width:88%;height:62%;object-fit:cover;object-position:78% 30%;opacity:.5;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%),linear-gradient(90deg,#000 68%,transparent 98%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent,#000 26%),linear-gradient(90deg,#000 68%,transparent 98%);
+  mask-composite:intersect}
 .glass-grid{display:grid;gap:12px;margin-top:34px;position:relative;z-index:3}
 .glass{-webkit-backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px;border-radius:20px;
   border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.13);backdrop-filter:blur(10px);
@@ -285,7 +302,10 @@ details .soon{font-family:var(--script);font-size:27px;color:#ffe2a1}
 /* 13 harvest — walk under the tree, pick the pear */
 /* painted fallback: canopy + sky + ground, so the scene is never flat blue
    even before/without the tree artwork */
-#harvest{padding:0;min-height:100svh;background:
+/* tall scene + sticky stage: native sticky is clipped to this section, so
+   the picker/pear can never leak over other scenes the way a GSAP fixed pin
+   did on Mars's phone when the mobile toolbar resized the viewport */
+#harvest{padding:0;height:275svh;min-height:275svh;overflow:visible;justify-content:flex-start;background:
   radial-gradient(ellipse 90% 34% at 18% -6%,#3f6d24 0 42%,rgba(63,109,36,.55) 62%,transparent 78%),
   radial-gradient(ellipse 70% 28% at 88% -8%,#2f5a1e 0 40%,rgba(47,90,30,.5) 60%,transparent 76%),
   radial-gradient(circle at 12% 8%,#d9a441 0 14px,transparent 15px),
@@ -293,6 +313,7 @@ details .soon{font-family:var(--script);font-size:27px;color:#ffe2a1}
   radial-gradient(circle at 82% 6%,#d9a441 0 13px,transparent 14px),
   linear-gradient(180deg,#0a6cff 0%,var(--blue) 46%,#7db8e8 78%,#cbb98d 92%,#a98f5f 100%)}
 img[data-asset]:not([src]){opacity:0}
+.harvest-stage{position:sticky;top:0;height:100svh;overflow:hidden}
 #harvest .bg{object-position:50% 50%}
 #harvest .veil{background:linear-gradient(180deg,rgba(0,42,112,.55),transparent 34%),linear-gradient(0deg,rgba(0,40,110,.34),transparent 30%)}
 #harvest .fg{position:absolute;z-index:2;top:-6%;left:-12%;width:124%;height:36%;object-fit:cover;object-position:50% 0;
@@ -368,7 +389,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
-  .reveal{opacity:1;transform:none}
+  .reveal,.reveal.pre{opacity:1;transform:none}
   #curtain{display:none}
   .username .ch,.username.in .ch,.username.in .x{opacity:1;transform:none;filter:none;animation:none}
   .username::before,.username::after,.username .shimmer{display:none}
@@ -384,7 +405,10 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <b class="c1">+</b><b class="c2">+</b><b class="c3">+</b><b class="c4">+</b>
 </div>
 <header>
-  <a class="logo" href="#hero" aria-label="Mars home"><b>m</b>.</a>
+  <div class="hdr-left">
+    <a class="logo" href="#hero" aria-label="Mars home"><b>m</b>.</a>
+    <span class="ver">Mars v1.50</span>
+  </div>
   <a class="pill" href="https://t.me/zevax" target="_blank" rel="noopener">Say hello <span class="arr">↗</span></a>
 </header>
 <div id="counter">01 / 15</div>
@@ -409,7 +433,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 <!-- 2 ABOUT -->
 <section class="scene" id="about" data-particles="dust">
   <div class="fabric" data-fabric></div>
-  <span class="tick" style="left:22px;top:110px">01 — ABOUT</span>
+  <span class="tick" style="left:22px;top:110px">02 — ABOUT</span>
   <div class="inner"><div class="card reveal">
     <p class="micro">A little about me</p>
     <h2 style="margin-top:14px">Law in one hand,<br><span class="script">code</span> in the other.</h2>
@@ -495,7 +519,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 <!-- 7 SKILLS -->
 <section class="scene" id="skills" data-particles="dust">
   <div class="cloud"></div>
-  <span class="tick" style="left:22px;top:110px">02 — THE TOOLS</span>
+  <span class="tick" style="left:22px;top:110px">07 — THE TOOLS</span>
   <div class="inner">
     <p class="micro reveal">What I work with</p>
     <h2 class="reveal d1" style="margin-top:14px">My usual<br><span class="script">toolbox.</span></h2>
@@ -574,7 +598,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
       <img data-asset="scope" alt="Gloved hands holding a scoped rifle over a dusty desert-town site" loading="lazy">
     </div>
   </div>
-  <span class="tick">03 — THE ARENA</span>
+  <span class="tick">11 — THE ARENA</span>
 </section>
 
 <!-- 12 FAQ -->
@@ -625,6 +649,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 
 <!-- 14 HARVEST — walk under the tree, pick the pear -->
 <section class="scene" id="harvest" data-particles="leaves">
+ <div class="harvest-stage">
   <img class="bg" data-asset="tree" data-harvest-bg data-eager alt="Golden pear tree canopy framing a blue sky above marble steps" loading="eager">
   <div class="veil"></div>
   <img class="fg" data-asset="canopy" data-harvest-fg data-eager alt="" loading="eager" aria-hidden="true">
@@ -660,7 +685,8 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     <p class="body">That's kind of how I work. Grow the thing, look after it,
       pick it when it's ripe.</p>
   </div>
-  <span class="tick">04 — THE HARVEST</span>
+  <span class="tick">14 — THE HARVEST</span>
+ </div>
 </section>
 
 <!-- 15 FINAL -->
@@ -680,8 +706,8 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 </section>
 </main>
 
-<script src="assets.js?v=20261223-v6"></script>
-<script src="vendor.js?v=20261223-v6"></script>
+<script src="assets.js?v=20261223-v7"></script>
+<script src="vendor.js?v=20261223-v7"></script>
 <script>
 (function(){
   "use strict";
@@ -715,7 +741,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     function(img){ return !assetFor(img); });
   if(missing){
     var retry = document.createElement("script");
-    retry.src = "assets.js?v=20261223-v6&retry=" + Date.now();
+    retry.src = "assets.js?v=20261223-v7&retry=" + Date.now();
     retry.onload = function(){
       document.querySelectorAll("img[data-asset]").forEach(function(img){
         if(img.hasAttribute("data-eager") || img.getAttribute("fetchpriority") === "high") assign(img);
@@ -729,11 +755,17 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   var counter = document.getElementById("counter");
   var mode = "dust";
   var pending = Array.prototype.slice.call(document.querySelectorAll(".reveal:not(.in)"));
-  function revealEl(el){ el.classList.add("in"); }
+  function revealEl(el){ el.classList.remove("pre"); el.classList.add("in"); }
   var revealIO = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting) revealEl(e.target); });
   }, {threshold: 0, rootMargin: "0px 0px -6% 0px"});
-  pending.forEach(function(el){ revealIO.observe(el); });
+  /* only hide what is safely below the fold right now; anything already on
+     screen (fast fling before JS ran) stays visible, no blank scene */
+  pending.forEach(function(el){
+    if(el.getBoundingClientRect().top < innerHeight * .94) revealEl(el);
+    else { el.classList.add("pre"); revealIO.observe(el); }
+  });
+  pending = pending.filter(function(el){ return !el.classList.contains("in"); });
   /* failsafe: content must never stay invisible if IO callbacks are delayed
      by a fast fling / busy main thread (scene 13 blue-screen bug) */
   var sweepQueued = false;
@@ -755,8 +787,9 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   /* CS2 username: letter reveal + crosshair settle, once, on scroll into view */
   var username = document.querySelector("[data-username]");
   if(username){
-    if(reduced) username.classList.add("in");
+    if(reduced || username.getBoundingClientRect().top < innerHeight * .94) username.classList.add("in");
     else{
+      username.classList.add("armed");
       var userIO = new IntersectionObserver(function(entries){
         entries.forEach(function(e){
           if(e.isIntersecting){ username.classList.add("in"); userIO.disconnect(); }
@@ -773,7 +806,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
       counter.textContent = String(i + 1).padStart(2, "0") + " / " + scenes.length;
       mode = e.target.dataset.particles || "none";
     });
-  }, {threshold: .45});
+  }, {rootMargin: "-45% 0px -50% 0px"});
   scenes.forEach(function(s){ sceneIO.observe(s); });
 
   /* chrome colour follows the scene at screen centre, so the logo/counter
@@ -805,6 +838,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   /* --- GSAP scroll choreography (graceful without CDN) --- */
   if(window.gsap && window.ScrollTrigger && !reduced){
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ignoreMobileResize: true});
     /* curtain sweep out of the hero */
     gsap.to("#curtain", {xPercent: -215, ease: "none",
       scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: .9}});
@@ -833,9 +867,10 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
         burst.appendChild(i); leafSpans.push(i);
       });
     }
+    /* no pin: the sticky stage holds the scene; scrub across the tall section */
     var harvestTl = gsap.timeline({
-      scrollTrigger: {trigger: "#harvest", start: "top top", end: "+=175%",
-        pin: true, scrub: .9, anticipatePin: 1, invalidateOnRefresh: true}
+      scrollTrigger: {trigger: "#harvest", start: "top top", end: "bottom bottom",
+        scrub: .9, invalidateOnRefresh: true}
     });
     harvestTl
       .fromTo(".picker-wrap", {x: function(){ return -innerWidth * .98; }, rotation: 0},
@@ -853,7 +888,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
       .to(".pear-drop", {y: "-=15", rotation: 2, duration: .38, ease: "power2.out"}, 5.3)
       .to(".pear-drop", {y: "+=12", rotation: 0, scale: 1, duration: .55, ease: "bounce.out"}, 5.68)
       .to(".picker-wrap", {y: 0, rotation: 0, duration: .9, ease: "elastic.out(1,.55)"}, 5.3)
-      .fromTo(".harvest-copy", {opacity: 0, y: 38}, {opacity: 1, y: 0, duration: 1.5, ease: "power3.out"}, 5.9)
+      .fromTo(".harvest-copy", {opacity: 0, y: 38}, {opacity: 1, y: 0, duration: 1.5, ease: "power3.out", immediateRender: true}, 5.9)
       .to(".pear-halo", {opacity: .35, scale: 1, duration: 1.6, ease: "power2.out"}, 6.2)
       .to(".pear-drop", {rotation: -2, duration: 1.4, ease: "sine.inOut"}, 7.4)
       .to(".pear-drop", {rotation: 1, duration: 1.2, ease: "sine.inOut"}, 8.8)
@@ -896,7 +931,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     ctx.clearRect(0, 0, W, H);
     if(mode === "none"){ requestAnimationFrame(frame); return; }
     if(mode === "stars"){
-      ctx.strokeStyle = "rgba(255,255,255,.34)"; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 1; ctx.beginPath();
       stars.forEach(function(s, i){
         var x = s.x * W, y = s.y * H;
         if(i && i % 5) ctx.lineTo(x, y); else ctx.moveTo(x, y);
