@@ -4,968 +4,713 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mars — LL.B · Builder of Mars Ai Assistant 🔥</title>
-<meta name="description" content="Hey, I'm Mars (Asif Iqbal). LL.B student, and I build Mars Ai Assistant and its Mini App on Telegram, with StarOs beside me.">
-<meta name="theme-color" content="#0057d9">
-<meta property="og:title" content="mars.">
-<meta property="og:description" content="LL.B · Builder · Mars Ai Assistant 🔥">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8c4 10-8 14-14 24C28 45 24 58 30 74c5 13 16 18 20 18s15-5 20-18c6-16 2-29-6-42C58 22 46 18 50 8z' fill='%23d9a441'/%3E%3C/svg%3E">
-<!-- PORTFOLIO VERSION (Mars, 2026-12-23): header pill shows "Portfolio V1.50"; EVERY future change/edit bumps it +0.10 (next edit = V1.60, then V1.70...). Label-only rename stayed V1.50. -->
-<!-- RELEASE VERSION: bump ?v= on fonts.css/assets.js/vendor.js EVERY release, or phones serve stale cached assets against new HTML (Harvest bug, 2026-12-23). -->
-<link rel="stylesheet" href="fonts.css?v=20261223-v8">
+<meta name="description" content="Mars — Asif Iqbal. LL.B, builder of Mars Ai Assistant and its Mini App. A small universe, grown by hand.">
+<!-- RELEASE VERSION: bump ?v= on fonts.css/assets.js/vendor.js EVERY release, or phones serve stale cached assets against new HTML. -->
+<link rel="stylesheet" href="fonts.css?v=20261223-v9">
 <style>
 :root{
-  --blue:#0057d9; --blue2:#0a6cff; --deep:#003d99; --cream:#f7f2e7; --paper:#fbf8f1;
-  --ink:#101418; --gold:#d9a441; --red:#b91f2e; --line:rgba(255,255,255,.34);
-  --line-d:rgba(16,20,24,.18); --serif:"Cormorant Garamond",Georgia,serif;
-  --script:"Pinyon Script",cursive; --sans:"Archivo",system-ui,sans-serif;
+  --blue:#0b5cff; --deep:#063a9e; --ink:#101418; --cream:#f6efe2;
+  --gold:#d9a441; --orange:#ff7a1a;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --script:"Pinyon Script",cursive;
+  --sans:"Nunito",system-ui,sans-serif;
+  --caps:"Archivo",system-ui,sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--blue);color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--blue);color:#fff;font-family:var(--sans);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--gold);color:var(--ink)}
+img{display:block}
 
-/* ---------- fixed chrome ---------- */
-header{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;
-  padding:calc(14px + env(safe-area-inset-top)) 18px 10px;pointer-events:none}
-header>*{pointer-events:auto}
-.logo{font-family:var(--serif);font-size:26px;line-height:1;color:#fff;transition:color .45s ease;text-shadow:0 1px 12px rgba(0,30,90,.55)}
-/* light scenes (cream/parchment): chrome turns ink — mix-blend inside the fixed
-   header's stacking context never blended with the page, leaving white-on-cream */
-body.on-light .logo,body.on-light #counter{color:var(--ink);text-shadow:none}
-body.on-light .frame i{background:rgba(16,20,24,.4)}
-body.on-light .frame b{color:var(--ink)}
-.logo b{font-weight:500}
-.hdr-left{display:flex;align-items:center;gap:10px}
-.ver{font-size:10px;letter-spacing:.14em;font-weight:700;color:#fff;
-  background:rgba(0,25,70,.38);border:1px solid rgba(255,255,255,.4);border-radius:999px;
-  padding:5px 10px 5px 12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  text-shadow:0 1px 6px rgba(0,25,70,.6);transition:color .45s ease,background .45s ease,border-color .45s ease}
-body.on-light .ver{color:var(--ink);background:rgba(255,252,244,.55);border-color:rgba(16,20,24,.35);text-shadow:none}
-.pill{display:inline-flex;align-items:center;gap:7px;background:#0a0a0a;color:#fff;border-radius:999px;
-  padding:9px 16px;font-size:10px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;
-  transition:transform .35s cubic-bezier(.2,.9,.2,1),background .3s}
-.pill:hover{background:var(--red);transform:translateY(-2px)}
-.pill .arr{font-size:11px;letter-spacing:0}
-#progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);will-change:transform;background:var(--gold);z-index:70}
-#counter{position:fixed;left:18px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;
-  font-size:10px;letter-spacing:.3em;color:#fff;transition:color .45s ease}
-#particles{position:fixed;inset:0;z-index:40;pointer-events:none}
+/* ---------- stage ---------- */
+#stage{position:relative;height:100svh;overflow:hidden;background:var(--blue)}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
+.scene.on{opacity:1;visibility:visible}
+.scene .shot{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:transform,opacity}
+.scene .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,30,90,.28),transparent 55%)}
+.scene.white{background:#f7f3ea}.scene.cream{background:var(--cream)}
+.scene.blue{background:linear-gradient(180deg,#0d63ff,#0a4fe0)}
+.scene.dark{background:#0a0f1e}
 
-/* technical grid frame */
-.frame{position:fixed;inset:12px;z-index:35;pointer-events:none;border:1px solid transparent}
-.frame i{position:absolute;background:var(--line);opacity:.5}
-.frame .v1{left:8%;top:0;bottom:0;width:1px}.frame .v2{right:8%;top:0;bottom:0;width:1px}
-.frame .h1{top:9%;left:0;right:0;height:1px}.frame .h2{bottom:9%;left:0;right:0;height:1px}
-.frame b{position:absolute;font-weight:400;font-size:13px;color:#fff;opacity:.75;transform:translate(-50%,-50%)}
-.frame .c1{left:8%;top:9%}.frame .c2{right:8%;top:9%}.frame .c3{left:8%;bottom:9%}.frame .c4{right:8%;bottom:9%}
+/* ---------- text beats ---------- */
+.beat{position:absolute;z-index:5;opacity:0;will-change:transform,opacity}
+.micro{font-family:var(--caps);font-size:10px;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:.01em}
+.head{font-size:clamp(27px,7.4vw,46px)}
+.script{font-family:var(--script);font-weight:400;font-size:1.28em;line-height:.8}
+.body{font-size:13.5px;line-height:1.55;font-weight:600;max-width:300px}
+.tiny{font-size:11.5px;line-height:1.6;font-weight:600;max-width:260px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#0a0a0a;color:#fff;
+  font-family:var(--caps);font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  padding:8px 14px;border-radius:999px}
+.pill.ghost{background:transparent;border:1px solid rgba(255,255,255,.65)}
+.dark-text{color:var(--ink)}
+.shadow{text-shadow:0 1px 14px rgba(0,20,70,.45)}
 
-/* ---------- scenes ---------- */
-.scene{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
-  padding:96px 22px 84px}
-.scene .bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;z-index:0}
-.scene .veil{position:absolute;inset:0;z-index:1}
-.inner{position:relative;z-index:3;width:100%;max-width:1240px;margin:0 auto}
-.micro{font-size:10px;letter-spacing:.34em;text-transform:uppercase;font-weight:600;opacity:.92}
-.micro .dot{color:var(--gold)}
-h1,h2{font-family:var(--serif);font-weight:300;line-height:.98;letter-spacing:.01em}
-h1{font-size:clamp(52px,15vw,132px)}
-h2{font-size:clamp(42px,11.5vw,96px)}
-.script{font-family:var(--script);font-weight:400;font-size:1.18em;line-height:.7;display:inline-block;transform:translateY(.06em)}
-.lede{font-family:var(--serif);font-size:clamp(19px,5.2vw,26px);font-weight:400;line-height:1.35;max-width:34ch}
-.body{font-size:13.5px;line-height:1.75;max-width:44ch;opacity:.94}
-.rule{width:56px;height:1px;background:currentColor;opacity:.6;margin:22px 0}
-/* content is visible by default (progressive enhancement): JS adds .pre
-   only to below-fold elements, so a fast fling / delayed or blocked JS can
-   never leave a scene blank (scene 13 blue-screen, 2026-12-23) */
-.reveal{will-change:opacity,transform;transition:opacity .55s ease,transform .7s cubic-bezier(.16,.84,.24,1)}
-.reveal.pre{opacity:0;transform:translate3d(0,28px,0)}
-.reveal.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.chip{border:1px solid currentColor;border-radius:999px;padding:8px 14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-.cloud{position:absolute;z-index:2;width:150px;height:52px;border-radius:999px;opacity:.95;
-  background:
-   radial-gradient(circle at 30% 60%,#fff 0 26px,transparent 27px),
-   radial-gradient(circle at 55% 40%,#fff 0 34px,transparent 35px),
-   radial-gradient(circle at 78% 62%,#fff 0 22px,transparent 23px),
-   linear-gradient(#fff,#fff);
-  background-size:auto,auto,auto,72% 46%;background-repeat:no-repeat;background-position:0 0,0 0,0 0,50% 88%;
-  -webkit-mask-image:radial-gradient(circle,#000 1.1px,transparent 1.6px);-webkit-mask-size:5px 5px;
-  mask-image:radial-gradient(circle,#000 1.1px,transparent 1.6px);mask-size:5px 5px}
-.tick{position:absolute;z-index:2;font-size:10px;letter-spacing:.3em;opacity:.8}
-
-/* 1 hero */
-#hero{padding:0;justify-content:flex-end;min-height:100svh}
-#hero .bg{object-position:72% 50%}
-#hero .veil{background:linear-gradient(90deg,rgba(0,34,96,.62),rgba(0,34,96,.22) 56%,transparent 78%),linear-gradient(180deg,rgba(0,45,120,.42),transparent 32%,transparent 42%,rgba(0,30,88,.88) 94%)}
-#hero .inner{padding:0 22px calc(74px + env(safe-area-inset-bottom))}
-#hero .micro,#hero .lede{text-shadow:0 1px 10px rgba(0,25,75,.95),0 0 26px rgba(0,25,75,.55)}
-#hero h1{max-width:9ch;text-shadow:0 2px 16px rgba(0,28,84,.8),0 0 46px rgba(0,28,84,.5)}
-#hero .lede{margin-top:30px}
-#hero .cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
-.ghost{display:inline-flex;padding:9px 16px;border:1px solid rgba(255,255,255,.75);border-radius:999px;
-  font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;backdrop-filter:blur(4px)}
-.scroll-cue{position:absolute;right:22px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:3;writing-mode:vertical-rl;
-  font-size:9px;letter-spacing:.4em;text-transform:uppercase;opacity:.9}
-.scroll-cue::after{content:"";display:block;width:1px;height:52px;background:#fff;margin:10px auto 0;animation:drip 2.2s ease-in-out infinite;transform-origin:top}
-@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-#curtain{will-change:transform;position:absolute;inset:-10% -30%;z-index:5;pointer-events:none;transform:translateX(112%) skewX(-14deg);
-  background:linear-gradient(100deg,rgba(255,255,255,.25),transparent 40%,rgba(90,105,120,.18) 75%),repeating-linear-gradient(93deg,#d7dbde 0 6px,#eceef0 6px 14px,#cdd2d7 14px 20px,#e4e7ea 20px 30px);
-  box-shadow:-40px 0 80px rgba(0,30,90,.35)}
-
-/* 2 curtain / about */
-#about{background:linear-gradient(180deg,var(--blue2),var(--blue) 55%,var(--deep))}
-.fabric{will-change:transform;position:absolute;inset:-22% -60%;z-index:1;transform:rotate(24deg);
-  background:linear-gradient(100deg,rgba(255,255,255,.35),transparent 45%,rgba(140,115,70,.16) 80%),repeating-linear-gradient(90deg,#ddd6c7 0 6px,#f0e9da 6px 15px,#d2c8b2 15px 21px,#e9e1cf 21px 32px);
-  box-shadow:0 30px 90px rgba(0,30,90,.4);opacity:.96}
-#about .inner{margin-top:27svh}
-#about .card{background:rgba(0,38,105,.78);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);
-  border-radius:22px;padding:28px 24px;max-width:560px}
-#about .body{margin-top:16px}
-
-/* cream scenes */
-.cream{background:var(--cream);color:var(--ink)}
-.cream .micro{color:#8a6a25}
-.arch{border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 34px 70px rgba(60,45,10,.28)}
-.arch img{width:100%;height:100%;object-fit:cover}
-.split{display:grid;gap:34px;align-items:center}
-#build .arch{aspect-ratio:4/5;max-height:36svh;width:100%}
-#build .arch img{object-position:22% 14%}
-.big-list{list-style:none;margin-top:26px;border-top:1px solid var(--line-d)}
-.big-list li{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid var(--line-d);
-  font-family:var(--serif);font-size:24px}
-.big-list li span{font-family:var(--sans);font-size:10px;letter-spacing:.26em;text-transform:uppercase;align-self:center;opacity:.65;text-align:right}
-
-/* 4 canopy feature */
-#marsai{justify-content:flex-end}
-#marsai .bg{object-position:50% 40%}
-#marsai .veil{background:linear-gradient(180deg,rgba(0,45,120,.18),transparent 40%,rgba(0,35,95,.78) 94%)}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.35);margin-top:30px}
-.feat div{background:rgba(0,45,120,.42);backdrop-filter:blur(7px);padding:18px}
-.feat b{font-family:var(--serif);font-weight:500;font-size:23px;display:block}
-.feat span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
-
-/* 5 keeper / staros */
-#staros .arch{aspect-ratio:4/5;max-height:44svh}
-#staros .arch img{object-position:68% 30%}
-
-/* 6 two halves */
-.halves{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:34px 0}
-.halves .arch{aspect-ratio:3/4.4}
-.halves figcaption{margin-top:14px;text-align:center}
-.halves figcaption b{font-family:var(--serif);font-weight:500;font-size:27px;display:block}
-.halves figcaption span{font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:.65}
-.center{text-align:center}.center .lede,.center .body{margin-left:auto;margin-right:auto}
-.center .rule{margin-left:auto;margin-right:auto}
-
-/* 7 skills blue */
-#skills{background:linear-gradient(180deg,var(--deep),var(--blue) 45%,var(--blue2))}
-#skills .inner{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
-#skills .cloud{left:5%;top:11%;width:110px;height:40px}
-.skill-rows{margin-top:34px;width:min(560px,100%);border-top:1px solid var(--line)}
-.skill-rows div{display:flex;justify-content:space-between;gap:18px;padding:16px 2px;border-bottom:1px solid var(--line)}
-.skill-rows b{font-family:var(--serif);font-weight:400;font-size:27px}
-.skill-rows span{font-size:10px;letter-spacing:.26em;text-transform:uppercase;align-self:center;opacity:.8}
-
-/* 8 builder */
-#miniapp{justify-content:flex-start}
-#miniapp .bg{object-position:42% 55%}
-#miniapp h2,#miniapp .body{text-shadow:0 1px 14px rgba(0,28,84,.85)}
-#miniapp .veil{background:linear-gradient(180deg,rgba(0,42,112,.80),rgba(0,42,112,.34) 52%,rgba(0,35,95,.42) 96%)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
-.tabs span{background:rgba(0,38,105,.62);border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(6px);
-  border-radius:999px;padding:10px 16px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
-
-/* 9 parchment journey */
-#journey{background:
-  radial-gradient(ellipse at 20% 10%,rgba(217,164,65,.22),transparent 55%),
-  repeating-linear-gradient(0deg,transparent 0 47px,rgba(120,90,40,.10) 47px 48px),
-  repeating-linear-gradient(90deg,transparent 0 47px,rgba(120,90,40,.10) 47px 48px),
-  linear-gradient(160deg,#f3ead6,#e9dcbf);color:var(--ink)}
-#journey .micro{color:#75581a}
-#journey h2{color:#14100a}
-.pear-plan{width:min(182px,52vw);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:26px auto;
-  border:1px solid rgba(120,90,40,.5);outline:10px solid rgba(255,255,255,.35);box-shadow:0 30px 60px rgba(90,65,15,.3)}
-.pear-plan img{width:100%;height:100%;object-fit:cover;object-position:30% 48%;transform:scale(1.7)}
-.steps{display:grid;gap:0;border-top:1px solid rgba(120,90,40,.4);margin-top:10px}
-/* >div only: plain .steps div also matched the inner title/body wrapper,
-   squeezing titles into the 52px numeral column (overlap bug, 2026-12-23) */
-.steps>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;
-  padding:18px 6px 18px 12px;border-bottom:1px solid rgba(120,90,40,.4)}
-.steps i{font-family:var(--script);font-size:32px;color:#9a742a;line-height:1.15;
-  white-space:nowrap;padding-left:4px}
-.steps>div>div{min-width:0}
-.steps b{font-family:var(--serif);font-weight:500;font-size:25px;display:block;white-space:nowrap;line-height:1.15}
-.steps p{font-size:13px;line-height:1.65;opacity:.92;margin-top:4px}
-
-/* 10 games */
-#games{justify-content:flex-end}
-#games .bg{object-position:78% 45%}
-#games h2,#games .body{text-shadow:0 1px 14px rgba(0,28,84,.85)}
-#games .veil{background:linear-gradient(180deg,rgba(0,45,120,.30),transparent 42%,rgba(0,35,95,.80) 95%)}
-.game-card{margin-top:28px;border:1px solid rgba(255,255,255,.5);background:rgba(0,45,120,.42);backdrop-filter:blur(8px);
-  border-radius:22px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:18px}
-.game-card b{font-family:var(--serif);font-weight:500;font-size:32px;display:block;line-height:1}
-.game-card span{font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:.88}
-.game-card .orb{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:27px;
-  background:radial-gradient(circle at 32% 28%,#ffe9ad,var(--gold) 58%,#9a6c1c);box-shadow:0 16px 34px rgba(0,30,90,.45)}
-
-/* 11 cs2 — Aura×Farmer */
-#cs2{justify-content:flex-end;background:#050b18}
-#cs2 .bg{object-position:42% 42%}
-#cs2 .veil{background:linear-gradient(180deg,rgba(3,10,26,.62),rgba(3,10,26,.08) 38%,rgba(3,8,22,.88) 88%),linear-gradient(100deg,rgba(255,122,26,.16),transparent 55%)}
-#cs2 .micro{color:#ffb26b}
-#cs2 h2{text-shadow:0 2px 34px rgba(0,0,0,.65)}
-#cs2 .script{color:#ff8a2a}
-.cs2-layout{display:grid;gap:26px;align-items:end}
-.username{position:relative;display:inline-block;margin-top:26px;padding:10px 4px;overflow:visible;
-  font-family:var(--sans);font-weight:800;letter-spacing:.01em;line-height:1;
-  font-size:clamp(38px,11.4vw,88px);color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.7)}
-.username .ch{display:inline-block}
-.username.armed:not(.in) .ch{opacity:0;transform:translateY(26px) rotate(4deg);filter:blur(6px)}
-.username.in .ch{animation:ch-in .72s cubic-bezier(.16,.84,.24,1) forwards;animation-delay:calc(var(--i)*.075s)}
-@keyframes ch-in{to{opacity:1;transform:none;filter:blur(0)}}
-.username .x{position:relative;color:#ff8a2a;text-shadow:0 0 18px rgba(255,138,42,.95),0 0 44px rgba(255,122,26,.55)}
-.username.in .x{animation:ch-in .72s cubic-bezier(.16,.84,.24,1) forwards,x-pulse 2.6s ease-in-out 1.5s infinite;
-  animation-delay:calc(var(--i)*.075s),1.5s}
-@keyframes x-pulse{0%,100%{text-shadow:0 0 14px rgba(255,138,42,.75),0 0 34px rgba(255,122,26,.4)}
-  50%{text-shadow:0 0 26px rgba(255,160,60,1),0 0 64px rgba(255,122,26,.8)}}
-.crosshair{position:absolute;left:50%;top:52%;width:1.35em;height:1.35em;pointer-events:none;
-  transform:translate(calc(-50% + 90px),calc(-50% - 64px)) scale(1.7) rotate(-24deg);opacity:0}
-.crosshair::before{content:"";position:absolute;inset:18%;border:1.5px solid rgba(255,150,60,.95);border-radius:50%;
-  box-shadow:0 0 16px rgba(255,138,42,.55)}
-.crosshair i{position:absolute;background:rgba(255,170,80,.95)}
-.crosshair i:nth-child(1){left:50%;top:0;width:1.5px;height:26%}
-.crosshair i:nth-child(2){left:50%;bottom:0;width:1.5px;height:26%}
-.crosshair i:nth-child(3){top:50%;left:0;height:1.5px;width:26%}
-.crosshair i:nth-child(4){top:50%;right:0;height:1.5px;width:26%}
-.username.in .crosshair{animation:cross-settle 1.15s cubic-bezier(.16,.84,.24,1) .55s forwards}
-@keyframes cross-settle{0%{opacity:0;transform:translate(calc(-50% + 90px),calc(-50% - 64px)) scale(1.7) rotate(-24deg)}
-  35%{opacity:1}100%{opacity:.92;transform:translate(-50%,-50%) scale(1) rotate(0)}}
-.username::before,.username::after{content:attr(data-text);position:absolute;left:4px;top:10px;opacity:0;pointer-events:none;white-space:nowrap}
-.username::before{color:#ff8a2a}.username::after{color:#57c8ff}
-.username.in::before{animation:glitch-a .46s steps(2,end) .95s 1}
-.username.in::after{animation:glitch-b .46s steps(2,end) .95s 1}
-@keyframes glitch-a{0%{opacity:.85;transform:translate(-4px,2px);clip-path:inset(8% 0 52% 0)}
-  50%{opacity:.7;transform:translate(4px,-2px);clip-path:inset(48% 0 12% 0)}100%{opacity:0;transform:none}}
-@keyframes glitch-b{0%{opacity:.8;transform:translate(4px,-2px);clip-path:inset(55% 0 6% 0)}
-  50%{opacity:.65;transform:translate(-4px,2px);clip-path:inset(12% 0 58% 0)}100%{opacity:0;transform:none}}
-.username .shimmer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.username .shimmer::before{content:"";position:absolute;top:-20%;bottom:-20%;width:34%;left:-45%;
-  background:linear-gradient(100deg,transparent,rgba(255,205,120,.5),rgba(255,255,255,.75),transparent);
-  transform:skewX(-18deg);mix-blend-mode:screen}
-.username.in .shimmer::before{animation:shimmer-sweep 1.5s ease 1.55s 1 forwards}
-@keyframes shimmer-sweep{to{left:125%}}
-.cs2-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;max-width:640px}
-.cs2-cards div{border:1px solid rgba(255,178,107,.45);background:rgba(4,12,30,.58);backdrop-filter:blur(8px);
-  border-radius:16px;padding:14px 13px;min-width:0}
-.cs2-cards span{display:block;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#ffb26b}
-.cs2-cards b{display:block;margin-top:7px;font-family:var(--serif);font-weight:500;font-size:16.5px;line-height:1.18}
-.cs2-cards div:nth-child(2) b{font-size:14.5px;white-space:nowrap;letter-spacing:-.01em}
-#cs2 .body{text-shadow:0 1px 14px rgba(0,0,0,.85)}
-.scope-shot{border-radius:22px;overflow:hidden;border:1px solid rgba(255,178,107,.4);
-  box-shadow:0 30px 64px rgba(0,0,0,.55);height:27svh}
-.scope-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-#cs2 .tick{right:22px;bottom:calc(16px + env(safe-area-inset-bottom));color:#ffb26b}
-
-/* 12 faq */
-#faq{justify-content:flex-start;padding-top:110px}
-#faq .bg{object-position:50% 22%}
-#faq .veil{background:linear-gradient(180deg,rgba(0,45,120,.34),rgba(0,55,150,.30) 45%,rgba(0,40,110,.82) 98%)}
-.faq-list{margin-top:36px;display:grid;gap:12px}
-details{border:1px solid rgba(255,255,255,.48);background:rgba(0,45,120,.46);backdrop-filter:blur(8px);border-radius:18px;padding:18px 20px}
-summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:24px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--sans);font-size:20px;opacity:.85}
-details[open ] summary::after{content:"–"}
-details p{font-size:13.5px;line-height:1.75;margin-top:12px;opacity:.95}
-details .soon{font-family:var(--script);font-size:27px;color:#ffe2a1}
-
-/* 12 contact */
-#contact{background:linear-gradient(180deg,var(--blue2),var(--blue) 55%,var(--deep));justify-content:flex-start}
-#contact .figure{position:absolute;left:-24%;bottom:0;width:88%;height:62%;object-fit:cover;object-position:78% 30%;opacity:.5;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%),linear-gradient(90deg,#000 68%,transparent 98%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(180deg,transparent,#000 26%),linear-gradient(90deg,#000 68%,transparent 98%);
-  mask-composite:intersect}
-.glass-grid{display:grid;gap:12px;margin-top:34px;position:relative;z-index:3}
-.glass{-webkit-backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px;border-radius:20px;
-  border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.13);backdrop-filter:blur(10px);
-  transition:transform .35s cubic-bezier(.2,.9,.2,1),background .3s}
-.glass:hover{transform:translateY(-3px);background:rgba(255,255,255,.22)}
-.glass b{font-family:var(--serif);font-weight:500;font-size:26px;display:block;line-height:1.05}
-.glass span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.88}
-.glass .arr{font-size:20px}
-
-
-/* 13 harvest — walk under the tree, pick the pear */
-/* painted fallback: canopy + sky + ground, so the scene is never flat blue
-   even before/without the tree artwork */
-/* tall scene + sticky stage: native sticky is clipped to this section, so
-   the picker/pear can never leak over other scenes the way a GSAP fixed pin
-   did on Mars's phone when the mobile toolbar resized the viewport */
-#harvest{padding:0;height:275svh;min-height:275svh;overflow:visible;justify-content:flex-start;background:
-  radial-gradient(ellipse 90% 34% at 18% -6%,#3f6d24 0 42%,rgba(63,109,36,.55) 62%,transparent 78%),
-  radial-gradient(ellipse 70% 28% at 88% -8%,#2f5a1e 0 40%,rgba(47,90,30,.5) 60%,transparent 76%),
-  radial-gradient(circle at 12% 8%,#d9a441 0 14px,transparent 15px),
-  radial-gradient(circle at 30% 4%,#eec25e 0 11px,transparent 12px),
-  radial-gradient(circle at 82% 6%,#d9a441 0 13px,transparent 14px),
-  linear-gradient(180deg,#0a6cff 0%,var(--blue) 46%,#7db8e8 78%,#cbb98d 92%,#a98f5f 100%)}
-img[data-asset]:not([src]){opacity:0}
-.harvest-stage{position:sticky;top:0;height:100svh;overflow:hidden}
-#harvest .bg{object-position:50% 50%}
-#harvest .veil{background:linear-gradient(180deg,rgba(0,42,112,.55),transparent 34%),linear-gradient(0deg,rgba(0,40,110,.34),transparent 30%)}
-#harvest .fg{position:absolute;z-index:2;top:-6%;left:-12%;width:124%;height:36%;object-fit:cover;object-position:50% 0;
-  opacity:.16;filter:blur(1.5px) saturate(1.1);pointer-events:none;
-  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
-.harvest-copy{position:absolute;z-index:6;left:22px;top:calc(96px + env(safe-area-inset-top));max-width:60vw;color:#fff}
-.harvest-copy h2{margin-top:12px;font-size:clamp(40px,11vw,92px);text-shadow:0 2px 30px rgba(0,35,95,.65)}
-.harvest-copy .body{margin-top:16px;max-width:32ch;text-shadow:0 1px 14px rgba(0,35,95,.85)}
-.harvest-copy .micro{text-shadow:0 1px 12px rgba(0,35,95,.9)}
-.picker-wrap{position:absolute;z-index:4;left:-19px;bottom:8svh;height:62svh;aspect-ratio:597/1000;transform-origin:50% 94%;will-change:transform}
-.picker-wrap img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,35,95,.35))}
-.picker-wrap .shadow{position:absolute;left:16%;right:4%;bottom:-8px;height:26px;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(30,45,20,.5),transparent 70%)}
-.pear-halo{position:absolute;z-index:3;left:calc(68% - 95px);top:calc(23.5svh - 42px);width:190px;height:190px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,214,120,.85),rgba(255,190,70,.32) 45%,transparent 70%);opacity:0;pointer-events:none}
-.pear-drop{position:absolute;z-index:5;left:calc(68% - 37px);top:23.5svh;width:74px;transform-origin:50% 0;will-change:transform;
-  filter:drop-shadow(0 14px 18px rgba(0,35,95,.4))}
-.pear-drop svg{display:block;width:100%;height:auto;overflow:visible}
-.burst{position:absolute;z-index:6;left:68%;top:calc(23.5svh + 52px);pointer-events:none}
-.burst i{position:absolute;width:13px;height:8px;border-radius:80% 0 80% 0;opacity:0;background:#7fae3f}
-.burst i:nth-child(3n){background:var(--gold)}
-.burst i:nth-child(3n+1){background:#4d7c2a}
-#harvest .tick{right:22px;bottom:calc(16px + env(safe-area-inset-bottom))}
-
-/* 14 final */
-#final{text-align:center;align-items:center}
-#final .bg{object-position:50% 45%}
-#final .veil{background:linear-gradient(180deg,rgba(0,45,120,.42),rgba(0,55,150,.16) 45%,rgba(0,40,110,.66) 98%)}
-#final .cloud{position:relative;left:auto;top:auto;margin:0 auto -16px;z-index:3}
-.brand{font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:-.045em;line-height:.9;
-  font-size:clamp(88px,26vw,230px);text-shadow:0 10px 50px rgba(0,35,95,.5)}
-#final .lede{margin:18px auto 0}
-#final .cta-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
-footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:.32em;text-transform:uppercase;opacity:.88;line-height:2}
-
-/* ---------- desktop ---------- */
+/* placements (reference) */
+.p-hero{left:7%;top:34%;max-width:78%}
+.p-hero .body{margin-top:10px}
+.p-hero .pill{margin-top:14px}
+.p-lowleft{left:7%;bottom:11%}
+.p-leftmid{left:7%;top:42%}
+.p-topleft{left:7%;top:13%}
+.p-rightcol{right:8%;top:34%;text-align:right}
+.p-centretop{left:50%;transform:translateX(-50%);top:15%;text-align:center;width:92%}
+.p-rightmid{right:7%;top:38%;max-width:46%}
 @media(min-width:900px){
-  header{padding:22px 34px}
-  .scene{padding:120px 6vw 100px}
-  #hero{justify-content:center}
-  #hero h1{font-size:clamp(76px,8.6vw,124px);max-width:11ch}
-  #contact .figure{opacity:.96}
-  #hero .inner{padding:0 6vw}
-  #hero .lede{margin-top:22px}
-  .scroll-cue{right:34px;bottom:44px}
-  #about .inner{margin-top:16svh;display:flex;justify-content:flex-end}
-  .split{grid-template-columns:1fr 1fr;gap:6vw}
-  #build .arch,#staros .arch{max-height:78svh}
-  .feat{grid-template-columns:repeat(4,1fr)}
-  .halves{max-width:880px;margin-left:auto;margin-right:auto;gap:34px}
-  .steps{grid-template-columns:repeat(4,1fr)}
-  .steps>div{grid-template-columns:1fr;border-bottom:0;border-right:1px solid rgba(120,90,40,.4);padding:22px}
-  .steps>div:last-child{border-right:0}
-  .faq-list{grid-template-columns:1fr 1fr;max-width:1020px}
-  .glass-grid{grid-template-columns:1fr 1fr;max-width:900px;margin-left:auto;width:72%}
-  #contact .figure{left:-6%;width:46%;height:88%}
-  .game-card{max-width:620px}
-  #counter{left:34px}
+  .p-hero{left:6%;top:36%;max-width:44%}
+  .p-lowleft{left:6%;bottom:12%}
+  .p-leftmid{left:6%}
+  .p-topleft{left:6%;top:16%}
+  .p-rightcol{right:12%}
+  .p-rightmid{right:8%;max-width:34%}
+  .body{font-size:14.5px}.tiny{font-size:12.5px}
+}
 
-  #cs2 .bg{object-position:50% 38%}
-  .cs2-layout{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:5vw}
-  .cs2-cards b{font-size:19px}
-  .cs2-cards div:nth-child(2) b{font-size:19px}
-  .scope-shot{height:64svh;border-radius:999px 999px 22px 22px}
-  .scope-shot img{object-position:50% 45%}
-  #harvest .bg{object-position:50% 50%}
-  .harvest-copy{left:6vw;top:32svh;max-width:36vw}
-  .picker-wrap{left:43.4vw;bottom:6svh;height:64svh}
-  .pear-drop{left:calc(64% - 46px);top:30svh;width:92px}
-  .pear-halo{left:calc(64% - 120px);top:calc(30svh - 55px);width:240px;height:240px}
-  .burst{left:64%;top:calc(30svh + 64px)}
+/* ---------- chrome ---------- */
+#frame{position:fixed;inset:16px;border:1px solid rgba(255,255,255,.4);pointer-events:none;z-index:40;transition:border-color .5s}
+#frame i{position:absolute;font-style:normal;font-size:13px;font-weight:300;transform:translate(-50%,-50%)}
+#frame i:nth-child(1){left:0;top:12%}#frame i:nth-child(2){right:0;top:12%;transform:translate(50%,-50%)}
+#frame i:nth-child(3){left:0;bottom:10%;transform:translate(-50%,50%)}
+#frame i:nth-child(4){right:0;bottom:10%;transform:translate(50%,50%)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 26px;pointer-events:none}
+header a,header span{pointer-events:auto}
+.logo{font-family:var(--serif);font-size:21px;line-height:1}
+.hdr-right{display:flex;gap:8px;align-items:center}
+.ver{font-family:var(--caps);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 11px;backdrop-filter:blur(4px)}
+#counter{position:fixed;left:26px;bottom:24px;z-index:50;font-family:var(--caps);font-size:10px;letter-spacing:.3em}
+#scenelabel{position:fixed;right:26px;bottom:24px;z-index:50;font-family:var(--caps);font-size:10px;letter-spacing:.3em;text-transform:uppercase;text-align:right}
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:60}
+body.on-light{color:var(--ink)}
+body.on-light #frame{border-color:rgba(16,20,24,.35)}
+body.on-light .ver{border-color:rgba(16,20,24,.45)}
+header,#counter,#scenelabel{transition:color .5s}
+
+/* hero curtain fabric */
+#fabric{position:absolute;inset:-10%;z-index:4;opacity:0;pointer-events:none;
+  background:
+   repeating-linear-gradient(93deg,rgba(255,255,255,.14) 0 2px,transparent 2px 5px),
+   repeating-linear-gradient(3deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px),
+   linear-gradient(115deg,#8b939e,#565e68 55%,#39404a);
+  will-change:transform,opacity}
+
+/* split / branches halves */
+.half{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:transform}
+.half.l{clip-path:inset(0 50% 0 0);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,#000 88%,transparent 100%)}
+.half.r{clip-path:inset(0 0 0 50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%);mask-image:linear-gradient(90deg,transparent 0,#000 12%)}
+#splitBlue{position:absolute;inset:0;background:linear-gradient(180deg,#0d63ff,#0a4fe0);opacity:0}
+
+/* halftone cloud */
+.cloud{position:absolute;width:190px;height:86px;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,.95) 1.6px,transparent 1.7px);
+  background-size:7px 7px;
+  -webkit-mask-image:radial-gradient(ellipse 46% 62% at 32% 68%,#000 60%,transparent 72%),
+                     radial-gradient(ellipse 40% 78% at 58% 46%,#000 60%,transparent 72%),
+                     radial-gradient(ellipse 34% 55% at 80% 70%,#000 60%,transparent 72%);
+  mask-image:radial-gradient(ellipse 46% 62% at 32% 68%,#000 60%,transparent 72%),
+             radial-gradient(ellipse 40% 78% at 58% 46%,#000 60%,transparent 72%),
+             radial-gradient(ellipse 34% 55% at 80% 70%,#000 60%,transparent 72%);
+  -webkit-mask-composite:source-over;mask-composite:add}
+#cloudZoom{position:absolute;inset:-30%;z-index:6;opacity:0;pointer-events:none;
+  background:
+   radial-gradient(ellipse 46% 34% at 26% 34%,rgba(255,255,255,.99) 34%,transparent 72%),
+   radial-gradient(ellipse 52% 38% at 72% 26%,rgba(255,255,255,.98) 34%,transparent 72%),
+   radial-gradient(ellipse 56% 40% at 48% 74%,rgba(255,255,255,.98) 36%,transparent 74%),
+   linear-gradient(180deg,rgba(214,236,255,.96),rgba(120,190,255,.94) 55%,rgba(64,150,255,.96));
+  will-change:transform,opacity}
+#wash{position:absolute;left:0;right:0;bottom:-6%;height:115%;z-index:6;opacity:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(120,205,255,.0),rgba(64,165,255,.75) 22%,#0b5cff 60%);
+  transform:translateY(102%);will-change:transform,opacity}
+
+/* skills column */
+.skills{list-style:none}
+.skills li{font-family:var(--serif);font-size:19px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.skills li span{display:block;font-family:var(--caps);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.ticks{position:absolute;right:4%;top:30%;height:42%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.ticks i{display:block;height:1px;background:rgba(255,255,255,.7)}
+.ticks i:nth-child(odd){width:14px}.ticks i:nth-child(even){width:7px}
+
+/* journey tiny list */
+.journey{list-style:none;margin-top:14px}
+.journey li{padding:6px 0;border-bottom:1px solid rgba(16,20,24,.18);font-size:12.5px;font-weight:600}
+.journey b{font-family:var(--script);font-weight:400;font-size:19px;color:#9a741f;margin-right:8px}
+.journey .jt{font-family:var(--serif);font-size:16px;margin-right:6px}
+
+/* faq columns */
+.faqcols{display:flex;gap:26px;justify-content:center;margin-top:20px;text-align:left}
+.faqcols .col{max-width:42%}
+.faqcols h3{font-family:var(--caps);font-size:9px;letter-spacing:.28em;text-transform:uppercase;opacity:.85;margin-bottom:7px}
+.faqcols p{font-size:11.5px;line-height:1.65;font-weight:600}
+@media(min-width:900px){.faqcols .col{max-width:250px}.faqcols p{font-size:12.5px}}
+
+/* contact glass (reference form cards) */
+.cards{position:absolute;right:7%;top:30%;width:min(300px,62vw);display:flex;flex-direction:column;gap:10px;z-index:5}
+.card{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-radius:14px;
+  background:rgba(10,40,110,.28);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(8px)}
+.card span{display:block;font-family:var(--caps);font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
+.card b{font-family:var(--serif);font-size:19px;font-weight:500}
+@media(min-width:900px){.cards{right:9%;top:32%}}
+
+/* constellation */
+#stars{position:absolute;inset:0;z-index:4;pointer-events:none}
+#stars line{stroke:rgba(255,255,255,.75);stroke-width:1}
+#stars circle{fill:#fff}
+
+/* cs2 */
+#cs2name{font-family:var(--caps);font-weight:800;font-size:clamp(34px,10.5vw,72px);letter-spacing:.01em;line-height:1;white-space:nowrap}
+#cs2name .ch{display:inline-block;opacity:0}
+#cs2name .x{color:var(--orange);text-shadow:0 0 22px rgba(255,122,26,.85)}
+#crosshair{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;opacity:0;z-index:6;pointer-events:none}
+#crosshair:before,#crosshair:after{content:"";position:absolute;background:var(--orange)}
+#crosshair:before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
+#crosshair:after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
+#crosshair i{position:absolute;inset:12px;border:2px solid var(--orange);border-radius:50%}
+#scope{position:absolute;right:7%;bottom:13%;width:min(300px,58vw);aspect-ratio:16/10;object-fit:cover;
+  border-radius:16px;border:1px solid rgba(255,170,90,.55);opacity:0;z-index:5}
+@media(min-width:900px){#scope{right:8%;bottom:15%;width:340px}#pear{left:33.4vw;top:22svh}}
+
+/* harvest */
+#picker{position:absolute;bottom:4%;left:0;height:74%;z-index:5;will-change:transform;filter:drop-shadow(0 18px 24px rgba(0,20,60,.35))}
+#pear{position:absolute;left:67vw;top:19svh;width:52px;z-index:6;opacity:0;filter:drop-shadow(0 0 18px rgba(255,205,90,.9))}
+.leaf{position:absolute;width:13px;height:8px;border-radius:80% 0 80% 0;background:#7fae3f;opacity:0;z-index:6;pointer-events:none}
+
+/* final */
+#finalLogo{position:absolute;left:50%;top:16%;transform:translateX(-50%);text-align:center;z-index:5;opacity:0;width:94%}
+#finalLogo .word{font-family:var(--caps);font-weight:800;font-size:clamp(58px,17vw,132px);letter-spacing:-.045em;line-height:.95}
+#finalLogo .cloud{left:50%;top:-38px;transform:translateX(-38%) scale(.85)}
+#finalLinks{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);display:flex;gap:10px;z-index:5;opacity:0;white-space:nowrap}
+
+/* scroll cue */
+#cue{position:absolute;right:34px;bottom:64px;z-index:5;font-family:var(--caps);font-size:9px;letter-spacing:.34em;
+  text-transform:uppercase;writing-mode:vertical-rl;opacity:.85}
+
+
+.beat.glow:before{content:"";position:absolute;inset:-22px -18px;z-index:-1;border-radius:24px;
+  background:radial-gradient(ellipse at 32% 45%,rgba(0,24,84,.42),rgba(0,24,84,0) 72%);filter:blur(6px)}
+.beat.glow-light:before{background:radial-gradient(ellipse at 32% 45%,rgba(250,246,236,.85),rgba(250,246,236,0) 74%)}
+/* phone readability glows (reference keeps text bare; soft light only) */
+@media(max-width:899px){
+  .beat.glow:before{content:"";position:absolute;inset:-22px -18px;z-index:-1;border-radius:24px;
+    background:radial-gradient(ellipse at 32% 45%,rgba(0,24,84,.52),rgba(0,24,84,0) 72%);filter:blur(6px)}
+  .beat.glow-light:before{background:radial-gradient(ellipse at 32% 45%,rgba(250,246,236,.88),rgba(250,246,236,0) 74%)}
+  .scene[data-label="The Curtain"] .shot{object-position:74% 50%}
+  .scene[data-label="The Plan"] .beat{left:7%;right:7%;top:auto;bottom:8.5%;max-width:none}
+  .scene[data-label="The Plan"] .journey li{font-size:11.5px;padding:4px 0}
+  .scene[data-label="The Tools"] .cloud{top:auto!important;bottom:13%;right:10%}
+  #finalLinks{bottom:15%}
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
-  .reveal,.reveal.pre{opacity:1;transform:none}
-  #curtain{display:none}
-  .username .ch,.username.in .ch,.username.in .x{opacity:1;transform:none;filter:none;animation:none}
-  .username::before,.username::after,.username .shimmer{display:none}
-  .crosshair,.username.in .crosshair{opacity:.92;transform:translate(-50%,-50%);animation:none}
-}
+/* reduced motion / no-js static fallback */
+body.static{overflow-x:hidden}
+body.static #stage{height:auto;overflow:visible}
+body.static .scene{position:relative;inset:auto;height:100svh;opacity:1;visibility:visible}
+body.static .beat,body.static #finalLogo,body.static #finalLinks,body.static #scope,body.static #pear{opacity:1}
+body.static #cs2name .ch{opacity:1}
+body.static #fabric,body.static #wash,body.static #cloudZoom,body.static #cue{display:none}
+body.static #picker{left:6%}
+@media(prefers-reduced-motion:reduce){#progress{display:none}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
-<canvas id="particles" aria-hidden="true"></canvas>
-<div class="frame" aria-hidden="true">
-  <i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i>
-  <b class="c1">+</b><b class="c2">+</b><b class="c3">+</b><b class="c4">+</b>
-</div>
 <header>
-  <div class="hdr-left">
-    <a class="logo" href="#hero" aria-label="Mars home"><b>m</b>.</a>
-    <span class="ver">Portfolio V1.50</span>
+  <a class="logo" href="#" id="logoTop" aria-label="Mars — back to top">m.</a>
+  <div class="hdr-right">
+    <span class="ver">Portfolio V1.60</span>
+    <a class="pill" href="https://t.me/zevax" target="_blank" rel="noopener">Say hello ↗</a>
   </div>
-  <a class="pill" href="https://t.me/zevax" target="_blank" rel="noopener">Say hello <span class="arr">↗</span></a>
 </header>
+<div id="frame" aria-hidden="true"><i>+</i><i>+</i><i>+</i><i>+</i></div>
 <div id="counter">01 / 15</div>
+<div id="scenelabel">The Curtain</div>
 
-<main>
-<!-- 1 HERO -->
-<section class="scene" id="hero" data-particles="dust">
-  <img class="bg" data-asset="hero" alt="Classical figure in white robes with a red sash pulling aside a curtain against a blue sky" fetchpriority="high">
-  <div class="veil"></div><div id="curtain"></div>
-  <div class="inner">
-    <p class="micro reveal in">Asif Iqbal <span class="dot">·</span> LL.B <span class="dot">·</span> Builder</p>
-    <h1 class="reveal in d1">I'm Mars.<br>I build <span class="script">things.</span></h1>
-    <p class="lede reveal in d2">Law student by day, builder the rest of the time. Bots, Mini Apps, small universes on Telegram — that's my thing.</p>
-    <div class="cta-row reveal in d3">
-      <a class="pill" href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener">Open Mars Ai 🔥 <span class="arr">↗</span></a>
-      <a class="ghost" href="#about">My story ↓</a>
+<main id="stage">
+
+  <!-- 1 HERO / CURTAIN -->
+  <section class="scene on" data-label="The Curtain">
+    <img class="shot" data-asset="curtain" alt="A robed figure on a plinth pulling aside a grey curtain against a blue sky">
+    <div id="fabric"></div>
+    <div class="beat p-hero shadow glow" data-beat="heroText">
+      <p class="micro">Asif Iqbal · LL.B · Builder</p>
+      <h1 class="head" style="margin-top:12px">I&rsquo;m Mars.<br>I build <span class="script">things.</span></h1>
+      <p class="body">Law student by day, builder the rest of the time. Bots, Mini Apps, small universes on Telegram — that&rsquo;s my thing.</p>
+      <a class="pill" href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener">Open Mars Ai 🔥 ↗</a>
     </div>
-  </div>
-  <div class="scroll-cue">Scroll</div>
-</section>
+    <div class="beat p-lowleft shadow glow" data-beat="heroPara">
+      <p class="tiny">I study law, and somewhere along the way I fell for building things on Telegram — all of it made on my phone, for real people who actually tap the buttons.</p>
+    </div>
+    <div id="cue">Scroll</div>
+  </section>
 
-<!-- 2 ABOUT -->
-<section class="scene" id="about" data-particles="dust">
-  <div class="fabric" data-fabric></div>
-  <span class="tick" style="left:22px;top:110px">02 — ABOUT</span>
-  <div class="inner"><div class="card reveal">
-    <p class="micro">A little about me</p>
-    <h2 style="margin-top:14px">Law in one hand,<br><span class="script">code</span> in the other.</h2>
-    <p class="body">I'm Mars — Asif Iqbal if we're being formal. I study law, and somewhere along the way
-      I fell for building things on Telegram. Bots, Mini Apps, all of it made on my phone,
-      for real people who actually tap the buttons.</p>
-    <div class="chips"><span class="chip">LL.B</span><span class="chip">Telegram Bots</span><span class="chip">Mini Apps</span></div>
-  </div></div>
-</section>
+  <!-- 2 GRAFTING / BUILD -->
+  <section class="scene white" data-label="The Graft" data-light="1">
+    <img class="shot" data-asset="graft" alt="Hands tying a young shoot onto a pear branch">
+    <div class="beat p-leftmid dark-text glow glow-light" data-beat="graftText">
+      <p class="micro">What I&rsquo;m working on</p>
+      <h2 class="head" style="margin-top:10px">An idea shows up.<br>Then I <span class="script">build it.</span></h2>
+      <p class="tiny" style="margin-top:12px">Most of my projects start as a random thought at 2am. Then I poke at it, break it, fix it — until it actually works, and looks good doing it.</p>
+      <p class="tiny" style="margin-top:12px">Mars Ai Assistant 🔥 · MarsAi Mini App · StarOs 🌠</p>
+    </div>
+  </section>
 
-<!-- 3 I BUILD IT -->
-<section class="scene cream" id="build" data-particles="none">
-  <div class="inner split">
-    <div class="arch reveal"><img data-asset="canopy" alt="Golden pears growing on a classical painted branch" loading="lazy"></div>
-    <div>
-      <p class="micro reveal">What I'm working on</p>
-      <h2 class="reveal d1" style="margin-top:14px">An idea shows up.<br>Then I <span class="script">build it.</span></h2>
-      <p class="body reveal d2" style="margin-top:18px">Most of my projects start as a random thought at 2am. Then I poke at it, break it,
-        fix it, and keep going until it actually works — and looks good doing it.</p>
-      <ul class="big-list reveal d3">
-        <li>Mars Ai Assistant 🔥 <span>The bot</span></li>
-        <li>MarsAi Mini App <span>The app</span></li>
-        <li>StarOs 🌠 <span>My assistant</span></li>
+  <!-- 3 CANOPY PICK / MARSAI -->
+  <section class="scene" data-label="We Build It">
+    <img class="shot" data-asset="pick" alt="A hand reaching into a pear canopy to pick a golden pear">
+    <div class="veil"></div>
+    <div class="beat p-lowleft shadow" data-beat="pickText">
+      <p class="micro">The main project</p>
+      <h2 class="head" style="margin-top:10px">Mars Ai<br>Assistant 🔥</h2>
+      <p class="tiny" style="margin-top:10px">My bot. Honestly, it&rsquo;s got everything in it — Live AI · Music Galaxy · Audio Books · Tools &amp; Games.</p>
+      <a class="pill" style="margin-top:14px" href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener">@MarsAi_X_Bot ↗</a>
+    </div>
+  </section>
+
+  <!-- 4 KEEPER / STAROS -->
+  <section class="scene white" data-label="The Keeper" data-light="1">
+    <img class="shot" data-asset="keeper2" alt="A keeper in a green robe holding a golden pear">
+    <div class="beat p-leftmid dark-text" data-beat="keeperText">
+      <p class="micro">My partner in crime</p>
+      <h2 class="head" style="margin-top:10px">StarOs 🌠 builds<br>right beside <span class="script">me.</span></h2>
+      <p class="tiny" style="margin-top:12px">My assistant and building partner. Every feature, every fix, every 3am idea — we go through it together. Nothing ships unchecked.</p>
+      <p class="tiny" style="margin-top:10px;font-family:var(--serif);font-size:16px">“Best work, always. No shortcuts.”</p>
+    </div>
+  </section>
+
+  <!-- 5 SPLIT PEAR / LAW + BUILD -->
+  <section class="scene white" data-label="Two Halves" data-light="1">
+    <div id="splitBlue"></div>
+    <img class="half l" data-asset="split" alt="">
+    <img class="half r" data-asset="split" alt="Two hands holding the halves of a cut golden pear">
+    <div class="beat p-lowleft dark-text glow glow-light" data-beat="splitText">
+      <p class="micro">Two sides of me</p>
+      <h2 class="head" style="margin-top:10px">Law brain.<br>Builder <span class="script">hands.</span></h2>
+      <p class="tiny" style="margin-top:10px">The Law — LL.B · Reason · Words<br>The Building — Bots · Apps · Systems</p>
+      <p class="tiny" style="margin-top:10px">Reading statutes in the morning, shipping updates at night. Sounds like two different people. It&rsquo;s just me.</p>
+    </div>
+  </section>
+
+  <!-- 6 BLUE / SKILLS -->
+  <section class="scene blue" data-label="The Tools">
+    <div class="cloud" data-beat="skillCloud" style="right:9%;top:52%"></div>
+    <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="beat p-rightcol" data-beat="skillText">
+      <p class="micro">What I work with</p>
+      <h2 class="head" style="margin:10px 0 6px">My usual<br><span class="script">toolbox.</span></h2>
+      <ul class="skills">
+        <li><span>Language</span>Python</li>
+        <li><span>Language</span>PHP</li>
+        <li><span>Platform</span>Telegram Bots</li>
+        <li><span>Platform</span>Mini Apps</li>
+        <li><span>Device</span>Android</li>
+        <li><span>And yes</span>Live Websites</li>
       </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 4 MARSAI -->
-<section class="scene" id="marsai" data-particles="leaves">
-  <img class="bg" data-asset="canopy" data-parallax alt="Pear tree canopy full of golden fruit" loading="lazy">
-  <div class="veil"></div>
-  <div class="inner">
-    <p class="micro reveal">The main project</p>
-    <h2 class="reveal d1" style="margin-top:12px">Mars Ai<br>Assistant 🔥</h2>
-    <p class="lede reveal d2" style="margin-top:14px">My bot. Honestly, it's got everything in it.</p>
-    <div class="feat reveal d3">
-      <div><span>Ask</span><b>Live AI</b></div>
-      <div><span>Listen</span><b>Music Galaxy</b></div>
-      <div><span>Read</span><b>Audio Books</b></div>
-      <div><span>Play</span><b>Tools &amp; Games</b></div>
+  <!-- 7 SCAFFOLDING / MINI APP -->
+  <section class="scene" data-label="The Building">
+    <img class="shot" data-asset="scaffold" alt="Figures on scaffolding building a giant golden pear">
+    <div class="beat p-rightmid shadow glow" data-beat="scaffoldText">
+      <p class="micro">Inside Telegram</p>
+      <h2 class="head" style="margin-top:10px">Small screen.<br>Big <span class="script">app.</span></h2>
+      <p class="tiny" style="margin-top:10px">The MarsAi Mini App lives inside Telegram — music, utilities and audio books in one place. I built it phone-first because, well, that&rsquo;s how I use it too.</p>
+      <p class="tiny" style="margin-top:10px">♪ Music · ✦ Utilities · ❧ Audio Books</p>
     </div>
-    <div class="cta-row" style="margin-top:24px">
-      <a class="pill" href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener">@MarsAi_X_Bot <span class="arr">↗</span></a>
+  </section>
+
+  <!-- 8 PARCHMENT PLAN / JOURNEY -->
+  <section class="scene cream" data-label="The Plan" data-light="1">
+    <img class="shot" data-asset="plan" alt="A golden pear resting on an architectural parchment plan">
+    <div class="beat p-rightmid dark-text glow glow-light" data-beat="planText">
+      <p class="micro">How it went</p>
+      <h2 class="head" style="margin-top:10px">The short<br><span class="script">version.</span></h2>
+      <ul class="journey">
+        <li><b>one</b><span class="jt">The Law</span>Studying law. Learning how rules and people actually work.</li>
+        <li><b>two</b><span class="jt">MarsAi</span>Built a Telegram bot and Mini App, one feature at a time. Still going.</li>
+        <li><b>three</b><span class="jt">StarOs 🌠</span>My assistant. Builds with me, checks my work, remembers everything.</li>
+        <li><b>four</b><span class="jt">This page</span>You&rsquo;re looking at it. It&rsquo;ll keep changing, like everything else I make.</li>
+      </ul>
     </div>
-  </div>
-</section>
+    <div id="wash"></div>
+  </section>
 
-<!-- 5 STAROS -->
-<section class="scene cream" id="staros" data-particles="none">
-  <div class="inner split">
-    <div>
-      <p class="micro reveal">My partner in crime</p>
-      <h2 class="reveal d1" style="margin-top:14px">StarOs 🌠 builds<br>right beside <span class="script">me.</span></h2>
-      <p class="body reveal d2" style="margin-top:18px">StarOs is my assistant and building partner. Every feature, every fix, every 3am idea —
-        we go through it together before it reaches you. Nothing ships unchecked.</p>
-      <div class="rule reveal d2"></div>
-      <p class="lede reveal d3">“Best work, always.<br>No shortcuts.”</p>
+  <!-- 9 POTTED TREE / GAMES -->
+  <section class="scene" data-label="Off The Clock">
+    <img class="shot" data-asset="potted" alt="A robed figure pruning a potted pear tree, leaves scattering">
+    <div class="beat p-topleft shadow glow" data-beat="pottedHead">
+      <p class="micro">When I&rsquo;m not building</p>
+      <h2 class="head" style="margin-top:10px">Work done?<br>Game <span class="script">on.</span></h2>
     </div>
-    <div class="arch reveal d1"><img data-asset="keeper" alt="Classical figure in a green robe holding a golden pear" loading="lazy"></div>
-  </div>
-</section>
-
-<!-- 6 TWO HALVES -->
-<section class="scene cream" id="halves" data-particles="none" style="background:var(--paper)">
-  <div class="inner center">
-    <p class="micro reveal">Two sides of me</p>
-    <h2 class="reveal d1" style="margin-top:12px">Law brain.<br>Builder <span class="script">hands.</span></h2>
-    <div class="halves">
-      <figure class="reveal d1">
-        <div class="arch"><img data-asset="keeper" alt="Golden pear held with care" loading="lazy" style="object-position:62% 42%"></div>
-        <figcaption><b>The Law</b><span>LL.B · Reason · Words</span></figcaption>
-      </figure>
-      <figure class="reveal d2">
-        <div class="arch"><img data-asset="builder" alt="Golden pear being built on scaffolding" loading="lazy" style="object-position:40% 50%"></div>
-        <figcaption><b>The Building</b><span>Bots · Apps · Systems</span></figcaption>
-      </figure>
+    <div class="beat p-lowleft shadow glow" data-beat="pottedPara">
+      <p class="tiny"><b>Hobby — Video Games</b><br>PUBG Mobile · Counter-Strike 2 · Euro Truck Simulator 2 · Pragmata</p>
+      <p class="tiny" style="margin-top:10px">After hours you&rsquo;ll find me in Erangel, holding an angle in CS2, or driving a truck across Europe for no reason at all.</p>
     </div>
-    <p class="body reveal d3">Reading statutes in the morning, shipping updates at night. Sounds like two different people. It's just me.</p>
-  </div>
-</section>
+  </section>
 
-<!-- 7 SKILLS -->
-<section class="scene" id="skills" data-particles="dust">
-  <div class="cloud"></div>
-  <span class="tick" style="left:22px;top:110px">07 — THE TOOLS</span>
-  <div class="inner">
-    <p class="micro reveal">What I work with</p>
-    <h2 class="reveal d1" style="margin-top:14px">My usual<br><span class="script">toolbox.</span></h2>
-    <div class="skill-rows reveal d2">
-      <div><span>Language</span><b>Python</b></div>
-      <div><span>Language</span><b>PHP</b></div>
-      <div><span>Platform</span><b>Telegram Bots</b></div>
-      <div><span>Platform</span><b>Mini Apps</b></div>
-      <div><span>Device</span><b>Android</b></div>
-      <div><span>And yes</span><b>Live Websites</b></div>
+  <!-- 10 CS2 ARENA -->
+  <section class="scene dark" data-label="The Arena">
+    <img class="shot" data-asset="cs2" alt="A tactical operator in a sunlit dusty alley">
+    <div class="veil" style="background:linear-gradient(180deg,rgba(4,8,24,.42),transparent 45%,rgba(4,8,24,.55))"></div>
+    <div class="beat p-topleft shadow" data-beat="cs2Head">
+      <p class="micro" style="color:#ffb27a">Counter-Strike 2</p>
+      <h2 class="head" style="margin-top:10px">Aura, <span class="script" style="color:var(--orange)">farmed.</span></h2>
     </div>
-  </div>
-</section>
-
-<!-- 8 MINI APP -->
-<section class="scene" id="miniapp" data-particles="dust">
-  <img class="bg" data-asset="builder" data-parallax alt="Classical figure polishing a giant golden pear on scaffolding" loading="lazy">
-  <div class="veil"></div>
-  <div class="inner">
-    <p class="micro reveal">Inside Telegram</p>
-    <h2 class="reveal d1" style="margin-top:12px">Small screen.<br>Big <span class="script">app.</span></h2>
-    <p class="body reveal d2" style="margin-top:16px;max-width:40ch">The MarsAi Mini App lives inside Telegram — music, utilities and audio books in one place.
-      I built it phone-first because, well, that's how I use it too.</p>
-    <div class="tabs reveal d3"><span>♪ Music</span><span>✦ Utilities</span><span>❧ Audio Books</span></div>
-  </div>
-</section>
-
-<!-- 9 JOURNEY -->
-<section class="scene" id="journey" data-particles="none">
-  <div class="inner center">
-    <p class="micro reveal">How it went</p>
-    <h2 class="reveal d1" style="margin-top:12px">The short<br><span class="script">version.</span></h2>
-    <div class="pear-plan reveal d2"><img data-asset="builder" alt="Golden pear on an architectural plan" loading="lazy"></div>
-    <div class="steps reveal d3" style="text-align:left">
-      <div><i>one</i><div><b>The Law</b><p>Studying law. Learning how rules and people actually work.</p></div></div>
-      <div><i>two</i><div><b>MarsAi</b><p>Built a Telegram bot and Mini App, one feature at a time. Still going.</p></div></div>
-      <div><i>three</i><div><b>StarOs 🌠</b><p>My assistant. Builds with me, checks my work, remembers everything.</p></div></div>
-      <div><i>four</i><div><b>This page</b><p>You're looking at it. It'll keep changing, like everything else I make.</p></div></div>
+    <div class="beat shadow" data-beat="cs2Name" style="left:7%;top:36%">
+      <div id="cs2name" aria-label="Aura×Farmer"><span class="ch">A</span><span class="ch">u</span><span class="ch">r</span><span class="ch">a</span><span class="ch x" id="cs2x">×</span><span class="ch">F</span><span class="ch">a</span><span class="ch">r</span><span class="ch">m</span><span class="ch">e</span><span class="ch">r</span></div>
+      <p class="tiny" style="margin-top:14px;max-width:320px">This is me in CS2. I queue up, hold my angles, respect the economy — mostly. The patience from building stuff helps more than you&rsquo;d think.</p>
+      <p class="tiny" style="margin-top:10px">Game — Counter-Strike 2 · Player — Aura×Farmer · Mode — Competitive, mostly</p>
     </div>
-  </div>
-</section>
+    <div id="crosshair" aria-hidden="true"><i></i></div>
+    <img id="scope" data-asset="scope" alt="Gloved hands holding a scoped rifle over a desert site">
+  </section>
 
-<!-- 10 GAMES -->
-<section class="scene" id="games" data-particles="leaves">
-  <img class="bg" data-asset="hero" data-parallax alt="Classical figure scattering leaves into a blue sky" loading="lazy" style="object-position:76% 40%">
-  <div class="veil"></div>
-  <div class="inner">
-    <p class="micro reveal">When I'm not building</p>
-    <h2 class="reveal d1" style="margin-top:12px">Work done?<br>Game <span class="script">on.</span></h2>
-    <div class="game-card reveal d2">
-      <div><span>Hobby</span><b>Video Games</b><span>PUBG Mobile · Counter-Strike 2 · Euro Truck Simulator 2 · Pragmata</span></div>
-      <div class="orb" aria-hidden="true">◎</div>
-    </div>
-    <p class="body reveal d3" style="margin-top:18px">After hours you'll find me in Erangel, holding an angle in CS2, or driving a truck across Europe for no reason at all.</p>
-  </div>
-</section>
-
-<!-- 11 CS2 — Aura×Farmer -->
-<section class="scene" id="cs2" data-particles="dust">
-  <img class="bg" data-asset="cs2" data-parallax alt="Tactical operator silhouette in a sunlit dusty old-town alley" loading="lazy">
-  <div class="veil"></div>
-  <div class="inner cs2-layout">
-    <div>
-      <p class="micro reveal">Counter-Strike 2</p>
-      <h2 class="reveal d1" style="margin-top:12px">Aura,<br><span class="script">farmed.</span></h2>
-      <div class="username" data-username data-text="Aura×Farmer" role="img" aria-label="CS2 username Aura×Farmer"><span class="ch" style="--i:0">A</span><span class="ch" style="--i:1">u</span><span class="ch" style="--i:2">r</span><span class="ch" style="--i:3">a</span><span class="ch x" style="--i:4">×<span class="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="ch" style="--i:5">F</span><span class="ch" style="--i:6">a</span><span class="ch" style="--i:7">r</span><span class="ch" style="--i:8">m</span><span class="ch" style="--i:9">e</span><span class="ch" style="--i:10">r</span><span class="shimmer" aria-hidden="true"></span></div>
-      <p class="body reveal d2" style="margin-top:14px">This is me in CS2. I queue up, hold my angles, respect the economy — mostly.
-        The patience from building stuff helps more than you'd think.</p>
-      <div class="cs2-cards reveal d3">
-        <div><span>Game</span><b>Counter-Strike 2</b></div>
-        <div><span>Player</span><b>Aura×Farmer</b></div>
-        <div><span>Mode</span><b>Competitive, mostly</b></div>
+  <!-- 11 BRANCHES / FAQ -->
+  <section class="scene" data-label="Fair Questions" style="background:linear-gradient(180deg,#1b74cf,#0d5fc4)">
+    <img class="half l" data-asset="branches" alt="">
+    <img class="half r" data-asset="branches" alt="Pear branches framing a blue sky">
+    <div class="beat p-centretop shadow glow" data-beat="faqText">
+      <p class="micro">Things people ask</p>
+      <h2 class="head" style="margin-top:10px">Fair <span class="script">questions.</span></h2>
+      <div class="faqcols">
+        <div class="col">
+          <h3>Who is Mars?</h3>
+          <p>Mars, also Asif Iqbal. LL.B student, and the person behind Mars Ai Assistant 🔥 and its Mini App.</p>
+          <h3 style="margin-top:14px">What is MarsAi?</h3>
+          <p>My all-in-one Telegram bot — AI chat, music, audio books, tools and games. Try it: <a href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener"><u>@MarsAi_X_Bot</u></a></p>
+          <h3 style="margin-top:14px">Who is StarOs 🌠?</h3>
+          <p>My assistant and building partner — helps me build, checks everything before it ships, remembers the details I&rsquo;d forget.</p>
+        </div>
+        <div class="col">
+          <h3>Favourite movies?</h3>
+          <p>Inglourious Basterds · The Shawshank Redemption · Man of Steel</p>
+          <h3 style="margin-top:14px">Favourite TV shows?</h3>
+          <p>Money Heist · Smallville · Better Call Saul · Breaking Bad · Stranger Things · Code of Law</p>
+          <h3 style="margin-top:14px">Hobbies &amp; games?</h3>
+          <p>Video games, mostly — PUBG Mobile, Counter-Strike 2, Euro Truck Simulator 2 and Pragmata.</p>
+        </div>
       </div>
     </div>
-    <div class="scope-shot reveal d2">
-      <img data-asset="scope" alt="Gloved hands holding a scoped rifle over a dusty desert-town site" loading="lazy">
-    </div>
-  </div>
-  <span class="tick">11 — THE ARENA</span>
-</section>
+    <div id="cloudZoom"></div>
+  </section>
 
-<!-- 12 FAQ -->
-<section class="scene" id="faq" data-particles="dust">
-  <img class="bg" data-asset="canopy" data-parallax alt="Pear branches framing a blue sky" loading="lazy">
-  <div class="veil"></div>
-  <div class="inner">
-    <p class="micro reveal" style="text-align:center">Things people ask</p>
-    <h2 class="reveal d1" style="margin-top:12px;text-align:center">Fair <span class="script">questions.</span></h2>
-    <div class="faq-list">
-      <details class="reveal"><summary>Who is Mars?</summary>
-        <p>That's me — Mars, also Asif Iqbal. LL.B student, and the person behind Mars Ai Assistant 🔥 and its Mini App.</p></details>
-      <details class="reveal d1"><summary>What is MarsAi?</summary>
-        <p>My all-in-one Telegram bot — AI chat, music, audio books, tools and games, all in one place.
-           Try it: <a href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener"><u>@MarsAi_X_Bot</u></a>.</p></details>
-      <details class="reveal"><summary>Who is StarOs 🌠?</summary>
-        <p>My assistant and building partner. StarOs helps me build, checks everything before it ships, and remembers the details I'd forget.</p></details>
-      <details class="reveal d1"><summary>How do I reach Mars?</summary>
-        <p>Telegram is easiest — <a href="https://t.me/zevax" target="_blank" rel="noopener"><u>@zevax</u></a>.
-           Or drop by my channel, <a href="https://t.me/nmb_xD" target="_blank" rel="noopener"><u>N M B Universe</u></a>.</p></details>
-      <details class="reveal"><summary>Favourite movies?</summary>
-        <p>The ones I keep going back to: Inglourious Basterds · The Shawshank Redemption · Man of Steel</p></details>
-      <details class="reveal d1"><summary>Favourite TV shows?</summary>
-        <p>Money Heist · Smallville · Better Call Saul · Breaking Bad · Stranger Things · Code of Law</p></details>
-      <details class="reveal"><summary>Hobbies &amp; games?</summary>
-        <p>Video games, mostly — PUBG Mobile, Counter-Strike 2, Euro Truck Simulator 2 and Pragmata.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- 13 CONTACT -->
-<section class="scene" id="contact" data-particles="stars">
-  <img class="figure" data-asset="hero" data-eager alt="" loading="eager" aria-hidden="true">
-  <div class="inner">
-    <p class="micro reveal">Say hi</p>
-    <h2 class="reveal d1" style="margin-top:12px">Come say<br><span class="script">hello.</span></h2>
-    <div class="glass-grid">
-      <a class="glass reveal" href="https://t.me/zevax" target="_blank" rel="noopener">
-        <div><span>Telegram</span><b>@zevax</b></div><span class="arr">↗</span></a>
-      <a class="glass reveal d1" href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener">
-        <div><span>The bot</span><b>@MarsAi_X_Bot</b></div><span class="arr">↗</span></a>
-      <a class="glass reveal" href="https://t.me/nmb_xD" target="_blank" rel="noopener">
-        <div><span>Channel</span><b>N M B Universe</b></div><span class="arr">↗</span></a>
-    </div>
-  </div>
-</section>
-
-
-<!-- 14 HARVEST — walk under the tree, pick the pear -->
-<section class="scene" id="harvest" data-particles="leaves">
- <div class="harvest-stage">
-  <img class="bg" data-asset="tree" data-harvest-bg data-eager alt="Golden pear tree canopy framing a blue sky above marble steps" loading="eager">
-  <div class="veil"></div>
-  <img class="fg" data-asset="canopy" data-harvest-fg data-eager alt="" loading="eager" aria-hidden="true">
-  <div class="pear-halo" aria-hidden="true"></div>
-  <div class="picker-wrap" aria-hidden="true">
-    <div class="shadow"></div>
-    <img data-asset="picker" data-eager alt="" loading="eager" width="597" height="1000">
-  </div>
-  <div class="pear-drop" aria-hidden="true">
-    <svg viewBox="0 0 100 132" role="img" aria-label="Golden pear">
-      <defs>
-        <radialGradient id="pearGold" cx="36%" cy="30%" r="85%">
-          <stop offset="0%" stop-color="#ffe9ad"/><stop offset="42%" stop-color="#eec25e"/>
-          <stop offset="78%" stop-color="#d9a441"/><stop offset="100%" stop-color="#a8741f"/>
-        </radialGradient>
-      </defs>
-      <path d="M52 26 C50 14 56 6 66 2" fill="none" stroke="#6b4a1e" stroke-width="4" stroke-linecap="round"/>
-      <path d="M54 18 C66 6 84 6 92 12 C84 24 66 27 54 18 Z" fill="#4d7c2a"/>
-      <path d="M54 18 C68 14 80 12 90 12" fill="none" stroke="#33531a" stroke-width="2"/>
-      <path d="M50 24 C42 24 38 34 36 46 C30 62 24 76 27 94 C30 114 40 126 50 126 C60 126 70 114 73 94 C76 76 70 62 64 46 C62 34 58 24 50 24 Z" fill="url(#pearGold)"/>
-      <ellipse cx="40" cy="72" rx="7" ry="17" fill="#fff3cf" opacity=".55" transform="rotate(-14 40 72)"/>
-      <g fill="#9a6c1c" opacity=".5">
-        <circle cx="58" cy="88" r="1.6"/><circle cx="46" cy="104" r="1.4"/><circle cx="63" cy="108" r="1.5"/>
-        <circle cx="52" cy="70" r="1.3"/><circle cx="66" cy="76" r="1.2"/>
-      </g>
-      <ellipse cx="50" cy="122" rx="4" ry="2.4" fill="#7a5514"/>
+  <!-- 12 STEPS / CONSTELLATION CONTACT -->
+  <section class="scene" data-label="Say Hello">
+    <img class="shot" data-asset="steps" alt="A robed figure on marble steps pointing at the sky">
+    <svg id="stars" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="430" y1="430" x2="560" y2="330"/><line x1="560" y1="330" x2="690" y2="390"/>
+      <line x1="690" y1="390" x2="800" y2="290"/><line x1="560" y1="330" x2="640" y2="210"/>
+      <line x1="640" y1="210" x2="800" y2="290"/><line x1="430" y1="430" x2="520" y2="540"/>
+      <line x1="520" y1="540" x2="690" y2="390"/>
+      <circle cx="430" cy="430" r="5"/><circle cx="560" cy="330" r="6"/><circle cx="690" cy="390" r="5"/>
+      <circle cx="800" cy="290" r="6"/><circle cx="640" cy="210" r="5"/><circle cx="520" cy="540" r="4"/>
     </svg>
-  </div>
-  <div class="burst" aria-hidden="true"></div>
-  <div class="harvest-copy">
-    <p class="micro">The harvest</p>
-    <h2>Built it.<br><span class="script">Picked it.</span></h2>
-    <p class="body">That's kind of how I work. Grow the thing, look after it,
-      pick it when it's ripe.</p>
-  </div>
-  <span class="tick">14 — THE HARVEST</span>
- </div>
-</section>
-
-<!-- 15 FINAL -->
-<section class="scene" id="final" data-particles="stars">
-  <img class="bg" data-asset="canopy" data-parallax alt="Golden pears framing a blue sky" loading="lazy">
-  <div class="veil"></div>
-  <div class="inner">
-    <div class="cloud reveal"></div>
-    <div class="brand reveal d1">mars.</div>
-    <p class="lede reveal d2">LL.B · Builder · Mars Ai Assistant 🔥<br>StarOs 🌠 was here too.</p>
-    <div class="cta-row reveal d3">
-      <a class="pill" href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener">Open the bot <span class="arr">↗</span></a>
-      <a class="ghost" href="#hero">Back to top ↑</a>
+    <div class="beat p-topleft shadow glow" data-beat="contactHead">
+      <p class="micro">Say hi</p>
+      <h2 class="head" style="margin-top:10px">Come say<br><span class="script">hello.</span></h2>
+      <p class="tiny" style="margin-top:10px">Telegram is easiest. Or drop by the channel.</p>
     </div>
-    <footer>© Mars · Asif Iqbal<br>Made on a phone · Still growing</footer>
-  </div>
-</section>
+    <div class="cards" data-beat="contactCards" style="opacity:0">
+      <a class="card" href="https://t.me/zevax" target="_blank" rel="noopener"><div><span>Telegram</span><b>@zevax</b></div><span>↗</span></a>
+      <a class="card" href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener"><div><span>The bot</span><b>@MarsAi_X_Bot</b></div><span>↗</span></a>
+      <a class="card" href="https://t.me/nmb_xD" target="_blank" rel="noopener"><div><span>Channel</span><b>N M B Universe</b></div><span>↗</span></a>
+    </div>
+  </section>
+
+  <!-- 13 HARVEST -->
+  <section class="scene" data-label="The Harvest">
+    <img class="shot" data-asset="tree" alt="A golden pear tree against a blue sky">
+    <img id="picker" data-asset="picker" alt="A robed figure reaching for a golden pear">
+    <svg id="pear" viewBox="0 0 60 84" aria-hidden="true">
+      <defs><radialGradient id="pg" cx="38%" cy="30%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#e9b84c"/><stop offset="100%" stop-color="#b97f1e"/></radialGradient></defs>
+      <path d="M30 14 C34 6 40 3 46 3 C45 10 40 15 33 16 Z" fill="#5d8a2e"/>
+      <path d="M30 16 C31 10 33 6 36 3" stroke="#6b4a1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M30 15 C24 15 20 22 20 30 C20 36 14 42 14 54 C14 70 21 81 30 81 C39 81 46 70 46 54 C46 42 40 36 40 30 C40 22 36 15 30 15 Z" fill="url(#pg)"/>
+    </svg>
+    <div class="beat p-topleft shadow glow" data-beat="harvestText">
+      <p class="micro">The harvest</p>
+      <h2 class="head" style="margin-top:10px">Built it.<br><span class="script">Picked it.</span></h2>
+      <p class="tiny" style="margin-top:10px">That&rsquo;s kind of how I work. Grow the thing, look after it, pick it when it&rsquo;s ripe.</p>
+    </div>
+  </section>
+
+  <!-- 14 FINAL -->
+  <section class="scene" data-label="mars.">
+    <img class="shot" data-asset="final" alt="Two figures watering and pruning a small pear tree">
+    <div id="finalLogo">
+      <div class="cloud"></div>
+      <div class="word">mars.</div>
+      <p class="tiny" style="margin:10px auto 0;max-width:300px">LL.B · Builder · Mars Ai Assistant 🔥<br>StarOs 🌠 was here too.</p>
+    </div>
+    <div id="finalLinks">
+      <a class="pill" href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener">Open the bot ↗</a>
+      <a class="pill ghost" href="#" id="backTop">Back to top ↑</a>
+    </div>
+    <div class="beat" data-beat="finalFoot" style="left:50%;transform:translateX(-50%);bottom:9%;text-align:center;width:92%">
+      <p class="micro" style="opacity:.85">© Mars · Asif Iqbal — Made on a phone · Still growing</p>
+    </div>
+  </section>
+
 </main>
 
-<script src="assets.js?v=20261223-v8"></script>
-<script src="vendor.js?v=20261223-v8"></script>
+<script src="assets.js?v=20261223-v9"></script>
+<script src="vendor.js?v=20261223-v9"></script>
 <script>
 (function(){
   "use strict";
-  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var wide = matchMedia("(min-width: 900px)");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var portrait = window.matchMedia("(max-aspect-ratio: 4/5)").matches;
+  var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
+  var counter = document.getElementById("counter");
+  var label = document.getElementById("scenelabel");
+  var progress = document.getElementById("progress");
+  var TOTAL = scenes.length;
 
-  /* --- lazy scene artwork (data URIs from assets.js) --- */
-  function assetFor(img){
-    var all = window.MARS_ASSETS || {};
-    if(all[img.dataset.asset]) return all[img.dataset.asset];
-    return all[img.dataset.asset + (wide.matches ? "W" : "P")] || "";
+  function assetKey(name){
+    if(name === "picker") return "picker";
+    return name + (portrait ? "P" : "W");
   }
-  var imgIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting) return;
-      var img = e.target, src = assetFor(img);
-      if(src && !img.src) img.src = src;
-      imgIO.unobserve(img);
+  function assign(scene){
+    if(!scene || scene.dataset.assigned) return;
+    scene.dataset.assigned = "1";
+    scene.querySelectorAll("[data-asset]").forEach(function(img){
+      var key = assetKey(img.dataset.asset);
+      var src = window.MARS_ASSETS && window.MARS_ASSETS[key];
+      if(src) img.src = src; else img.style.display = "none";
     });
-  }, {rootMargin: "700px 0px"});
-  function assign(img){ var src = assetFor(img); if(src && !img.src) img.src = src; return !!img.src; }
-  document.querySelectorAll("img[data-asset]").forEach(function(img){
-    /* hero + pinned Harvest scene: assign now, never wait on the observer —
-       a pinned scene's spacer can keep it outside the observer margin */
-    if(img.getAttribute("fetchpriority") === "high" || img.hasAttribute("data-eager")) assign(img);
-    else imgIO.observe(img);
-  });
-  /* stale-cache self-heal: if any artwork key is missing (old assets.js served
-     against new HTML), reload assets.js once cache-busted and reassign */
-  var missing = Array.prototype.some.call(document.querySelectorAll("img[data-asset]"),
-    function(img){ return !assetFor(img); });
+  }
+  function assignUpTo(i){ for(var j=0;j<=Math.min(i+1,TOTAL-1);j++) assign(scenes[j]); }
+
+  /* stale-cache self-heal: if artwork keys are missing, refetch assets once */
+  var needed = ["curtain","graft","pick","keeper2","split","scaffold","plan","potted","branches","steps","final","tree","cs2","scope"];
+  var missing = needed.some(function(n){ return !(window.MARS_ASSETS && window.MARS_ASSETS[assetKey(n)]); });
   if(missing){
     var retry = document.createElement("script");
-    retry.src = "assets.js?v=20261223-v8&retry=" + Date.now();
+    retry.src = "assets.js?v=20261223-v9&retry=" + Date.now();
     retry.onload = function(){
-      document.querySelectorAll("img[data-asset]").forEach(function(img){
-        if(img.hasAttribute("data-eager") || img.getAttribute("fetchpriority") === "high") assign(img);
-      });
+      scenes.forEach(function(s){ delete s.dataset.assigned; });
+      assignUpTo(2);
     };
     document.head.appendChild(retry);
   }
+  assignUpTo(2);
+  if("requestIdleCallback" in window) requestIdleCallback(function(){ assignUpTo(6); }, {timeout:2500});
+  setTimeout(function(){ assignUpTo(TOTAL-1); }, 6000);
 
-  /* --- reveals + scene counter + particle mode --- */
-  var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
-  var counter = document.getElementById("counter");
-  var mode = "dust";
-  var pending = Array.prototype.slice.call(document.querySelectorAll(".reveal:not(.in)"));
-  function revealEl(el){ el.classList.remove("pre"); el.classList.add("in"); }
-  var revealIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting) revealEl(e.target); });
-  }, {threshold: 0, rootMargin: "0px 0px -6% 0px"});
-  /* only hide what is safely below the fold right now; anything already on
-     screen (fast fling before JS ran) stays visible, no blank scene */
-  pending.forEach(function(el){
-    if(el.getBoundingClientRect().top < innerHeight * .94) revealEl(el);
-    else { el.classList.add("pre"); revealIO.observe(el); }
+  document.getElementById("backTop").addEventListener("click", function(e){
+    e.preventDefault(); window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
   });
-  pending = pending.filter(function(el){ return !el.classList.contains("in"); });
-  /* failsafe: content must never stay invisible if IO callbacks are delayed
-     by a fast fling / busy main thread (scene 13 blue-screen bug) */
-  var sweepQueued = false;
-  function sweep(){
-    sweepQueued = false;
-    pending = pending.filter(function(el){
-      if(el.classList.contains("in")) return false;
-      var r = el.getBoundingClientRect();
-      if(r.top < innerHeight * .94 && r.bottom > 0){ revealEl(el); return false; }
-      return true;
-    });
-  }
-  function queueSweep(){ if(!sweepQueued){ sweepQueued = true; requestAnimationFrame(sweep); } }
-  addEventListener("scroll", queueSweep, {passive: true});
-  addEventListener("resize", queueSweep);
-  setInterval(function(){ if(pending.length) sweep(); }, 1200);
-  queueSweep();
-
-  /* CS2 username: letter reveal + crosshair settle, once, on scroll into view */
-  var username = document.querySelector("[data-username]");
-  if(username){
-    if(reduced || username.getBoundingClientRect().top < innerHeight * .94) username.classList.add("in");
-    else{
-      username.classList.add("armed");
-      var userIO = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if(e.isIntersecting){ username.classList.add("in"); userIO.disconnect(); }
-        });
-      }, {threshold: .45});
-      userIO.observe(username);
-    }
-  }
-
-  var sceneIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting) return;
-      var i = scenes.indexOf(e.target);
-      counter.textContent = String(i + 1).padStart(2, "0") + " / " + scenes.length;
-      mode = e.target.dataset.particles || "none";
-    });
-  }, {rootMargin: "-45% 0px -50% 0px"});
-  scenes.forEach(function(s){ sceneIO.observe(s); });
-
-  /* chrome colour follows the scene at screen centre, so the logo/counter
-     never sit ink-on-dark or white-on-parchment during transitions */
-  var lightIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting) return;
-      document.body.classList.toggle("on-light",
-        e.target.classList.contains("cream") || e.target.id === "journey");
-    });
-  }, {rootMargin: "-40% 0px -55% 0px"});
-  scenes.forEach(function(s){ lightIO.observe(s); });
-
-  /* --- progress hairline --- */
-  var bar = document.getElementById("progress"), barCur = 0, barTarget = 0, barRaf = 0;
-  function barFrame(){
-    barCur += (barTarget - barCur) * .12;
-    if(Math.abs(barTarget - barCur) < .0005){ barCur = barTarget; barRaf = 0; }
-    else barRaf = requestAnimationFrame(barFrame);
-    bar.style.transform = "scaleX(" + barCur + ")";
-  }
-  addEventListener("scroll", function(){
-    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-    barTarget = max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
-    if(reduced){ barCur = barTarget; bar.style.transform = "scaleX(" + barCur + ")"; }
-    else if(!barRaf) barRaf = requestAnimationFrame(barFrame);
-  }, {passive: true});
-
-  /* --- GSAP scroll choreography (graceful without CDN) --- */
-  if(window.gsap && window.ScrollTrigger && !reduced){
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ignoreMobileResize: true});
-    /* curtain sweep out of the hero */
-    gsap.to("#curtain", {xPercent: -215, ease: "none",
-      scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: .9}});
-    gsap.to("#hero .inner", {yPercent: -16, opacity: .25, ease: "none",
-      scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: .9}});
-    gsap.fromTo("#hero .bg", {scale: 1.12}, {scale: 1, ease: "none",
-      scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: .9}});
-    /* fabric band drifts across About */
-    gsap.fromTo("[data-fabric]", {xPercent: -14}, {xPercent: 14, ease: "none",
-      scrollTrigger: {trigger: "#about", start: "top bottom", end: "bottom top", scrub: 1}});
-    /* parallax scene backgrounds */
-    document.querySelectorAll("[data-parallax]").forEach(function(img){
-      gsap.fromTo(img, {yPercent: -4}, {yPercent: 4, ease: "none",
-        scrollTrigger: {trigger: img.closest(".scene"), start: "top bottom", end: "bottom top", scrub: 1}});
-    });
-
-    /* harvest: walk under the tree, reach, pick the pear */
-    var burst = document.querySelector("#harvest .burst");
-    var leafSpans = [];
-    if(burst){
-      var dirs = [[-90,-70],[-60,-110],[-20,-130],[30,-120],[75,-95],[105,-45],[115,15],[80,60],
-                  [35,95],[-15,110],[-70,80],[-110,25],[-120,-30],[55,-140]];
-      dirs.forEach(function(d){
-        var i = document.createElement("i");
-        i.dataset.dx = d[0]; i.dataset.dy = d[1];
-        burst.appendChild(i); leafSpans.push(i);
-      });
-    }
-    /* no pin: the sticky stage holds the scene; scrub across the tall section */
-    var harvestTl = gsap.timeline({
-      scrollTrigger: {trigger: "#harvest", start: "top top", end: "bottom bottom",
-        scrub: .9, invalidateOnRefresh: true}
-    });
-    harvestTl
-      .fromTo(".picker-wrap", {x: function(){ return -innerWidth * .98; }, rotation: 0},
-        {x: 0, duration: 3.2, ease: "power1.inOut"}, 0)
-      .to(".picker-wrap img", {y: -9, duration: .4, repeat: 7, yoyo: true, ease: "sine.inOut"}, 0)
-      .to(".picker-wrap", {rotation: 1.3, duration: .4, repeat: 7, yoyo: true, ease: "sine.inOut"}, 0)
-      .fromTo("[data-harvest-bg]", {scale: 1.1, xPercent: 2}, {scale: 1.02, xPercent: 0, duration: 10, ease: "none"}, 0)
-      .fromTo("[data-harvest-fg]", {xPercent: -3}, {xPercent: 3, duration: 10, ease: "none"}, 0)
-      .to(".picker-wrap", {y: -12, rotation: -1.4, duration: .9, ease: "power2.out"}, 3.2)
-      .fromTo(".pear-drop", {rotation: -4}, {rotation: 5, duration: .9, ease: "sine.inOut"}, 3.2)
-      .fromTo(".pear-halo", {opacity: 0, scale: .6}, {opacity: .95, scale: 1.15, duration: .9, ease: "power2.out"}, 3.2)
-      .to(".pear-drop", {scale: 1.07, y: 7, rotation: 2, duration: .45, ease: "power2.out"}, 4.15)
-      .to(".pear-drop", {y: function(){ return innerHeight * .045; }, rotation: -3, duration: .65, ease: "power2.in"}, 4.65)
-      .to(".picker-wrap", {y: 7, rotation: -.6, duration: .65, ease: "power2.in"}, 4.65)
-      .to(".pear-drop", {y: "-=15", rotation: 2, duration: .38, ease: "power2.out"}, 5.3)
-      .to(".pear-drop", {y: "+=12", rotation: 0, scale: 1, duration: .55, ease: "bounce.out"}, 5.68)
-      .to(".picker-wrap", {y: 0, rotation: 0, duration: .9, ease: "elastic.out(1,.55)"}, 5.3)
-      .fromTo(".harvest-copy", {opacity: 0, y: 38}, {opacity: 1, y: 0, duration: 1.5, ease: "power3.out", immediateRender: true}, 5.9)
-      .to(".pear-halo", {opacity: .35, scale: 1, duration: 1.6, ease: "power2.out"}, 6.2)
-      .to(".pear-drop", {rotation: -2, duration: 1.4, ease: "sine.inOut"}, 7.4)
-      .to(".pear-drop", {rotation: 1, duration: 1.2, ease: "sine.inOut"}, 8.8)
-      .to({}, {duration: .6}, 9.4);
-    leafSpans.forEach(function(span, i){
-      harvestTl.fromTo(span, {x: 0, y: 0, opacity: 0, rotation: 0},
-        {x: +span.dataset.dx, y: +span.dataset.dy, opacity: 1,
-         rotation: 160 + i * 47, duration: 1.15, ease: "power2.out"}, 4.65 + i * .035)
-        .to(span, {y: "+=46", opacity: 0, duration: .9, ease: "power1.in"}, 5.85 + i * .035);
-    });
-    /* arch mask reveals */
-    document.querySelectorAll(".arch img, .pear-plan img").forEach(function(img){
-      gsap.fromTo(img, {scale: 1.18}, {scale: 1.02, duration: 1.6, ease: "power3.out",
-        scrollTrigger: {trigger: img, start: "top 88%"}});
-    });
-  }
-
-  /* --- leaf / star / dust particles (canvas, phone-light) --- */
-  var cv = document.getElementById("particles"), ctx = cv.getContext("2d");
-  var W, H, parts = [], running = !reduced;
-  function resize(){
-    var dpr = Math.min(devicePixelRatio || 1, 1.25);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    cv.style.width = W + "px"; cv.style.height = H + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize(); addEventListener("resize", resize);
-  function spawn(){
-    return {x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 3.2,
-      s: .25 + Math.random() * .8, ph: Math.random() * 6.28, rot: Math.random() * 6.28};
-  }
-  for(var i = 0; i < 44; i++) parts.push(spawn());
-  var stars = [];
-  for(var j = 0; j < 26; j++) stars.push({x: Math.random(), y: Math.random() * .8, r: .8 + Math.random() * 1.8, ph: Math.random() * 6.28});
-  var t = 0;
-  function frame(){
-    if(!running) return;
-    t += .016;
-    ctx.clearRect(0, 0, W, H);
-    if(mode === "none"){ requestAnimationFrame(frame); return; }
-    if(mode === "stars"){
-      ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 1; ctx.beginPath();
-      stars.forEach(function(s, i){
-        var x = s.x * W, y = s.y * H;
-        if(i && i % 5) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-      });
-      ctx.stroke();
-      stars.forEach(function(s){
-        var a = .45 + .55 * Math.abs(Math.sin(t * 1.4 + s.ph));
-        ctx.fillStyle = "rgba(255,255,255," + a + ")";
-        ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 6.29); ctx.fill();
-      });
-    } else if(mode === "leaves" || mode === "dust"){
-      var leaf = mode === "leaves";
-      parts.forEach(function(p, i){
-        p.y += p.s * (leaf ? 1 : .35);
-        p.x += Math.sin(t + p.ph) * (leaf ? .7 : .25);
-        p.rot += .01;
-        if(p.y > H + 12){ parts[i] = spawn(); parts[i].y = -12; }
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        ctx.fillStyle = leaf
-          ? (i % 3 ? "rgba(120,170,60,.75)" : "rgba(217,164,65,.85)")
-          : "rgba(255,255,255,.5)";
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.r * (leaf ? 1.9 : 1), p.r, 0, 0, 6.29);
-        ctx.fill(); ctx.restore();
-      });
-    }
-    requestAnimationFrame(frame);
-  }
-  if(running) requestAnimationFrame(frame);
-  document.addEventListener("visibilitychange", function(){
-    running = !reduced && !document.hidden;
-    if(running) requestAnimationFrame(frame);
+  document.getElementById("logoTop").addEventListener("click", function(e){
+    e.preventDefault(); window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
   });
+
+  if(reduced || !window.gsap || !window.ScrollTrigger){
+    document.body.classList.add("static");
+    scenes.forEach(function(s){ assign(s); });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  function beat(name){ return document.querySelector('[data-beat="'+name+'"]'); }
+  function shot(i){ return scenes[i].querySelector(".shot"); }
+
+  /* leaves for harvest burst */
+  var harvest = scenes[12], leaves = [];
+  for(var li=0; li<16; li++){
+    var leaf = document.createElement("div");
+    leaf.className = "leaf";
+    leaf.style.left = (38 + Math.random()*26) + "%";
+    leaf.style.top = (16 + Math.random()*14) + "%";
+    harvest.appendChild(leaf); leaves.push(leaf);
+  }
+
+  var tl = gsap.timeline({
+    defaults:{ease:"none"},
+    scrollTrigger:{
+      trigger:"#stage", start:"top top", end:"+=1700%", scrub:0.6, pin:true, anticipatePin:1,
+      onUpdate:function(self){
+        progress.style.width = (self.progress*100) + "%";
+        var starts=[0,3.55,5.85,8.25,10.65,13.35,16.05,18.45,21.45,23.85,27.05,30.75,33.85,38.05];
+        var t=tl.time(), idx=0;
+        for(var k=0;k<starts.length;k++){ if(t>=starts[k]) idx=k; }
+        counter.textContent = ("0"+(idx+1)).slice(-2) + " / " + TOTAL;
+        label.textContent = scenes[idx].dataset.label || "";
+        document.body.classList.toggle("on-light", !!scenes[idx].dataset.light);
+        assignUpTo(idx+1);
+      }
+    }
+  });
+
+  function show(i, at){ tl.set(scenes[i], {autoAlpha:1}, at); }
+  function hide(i, at){ tl.set(scenes[i], {autoAlpha:0}, at); }
+  function fadeIn(el, at, dur, y){
+    tl.fromTo(el, {autoAlpha:0, y:y==null?16:y}, {autoAlpha:1, y:0, duration:dur||0.5, ease:"power2.out"}, at);
+  }
+  function fadeOut(el, at, dur){
+    tl.to(el, {autoAlpha:0, y:-12, duration:dur||0.4, ease:"power2.in"}, at);
+  }
+  /* crossfade scene i -> i+1 around time t, camera keeps moving */
+  function cut(i, t, dur){
+    show(i+1, t);
+    tl.fromTo(scenes[i+1], {autoAlpha:0}, {autoAlpha:1, duration:dur||0.7}, t);
+    tl.to(scenes[i], {autoAlpha:0, duration:dur||0.7}, t);
+    hide(i, t+(dur||0.7)+0.01);
+  }
+
+  /* ---- 1 HERO ---- */
+  tl.fromTo(shot(0), {scale:1.02, xPercent:0}, {scale:1.12, duration:1.6}, 0);
+  fadeIn(beat("heroText"), 0.15, 0.7, 22);
+  fadeIn(beat("heroPara"), 0.45, 0.7, 18);
+  fadeOut(beat("heroText"), 1.7, 0.45);
+  fadeOut(beat("heroPara"), 1.7, 0.45);
+  tl.to("#cue", {autoAlpha:0, duration:0.3}, 1.7);
+  /* camera pushes toward figure/curtain, fabric sweeps over */
+  tl.to(shot(0), {scale:2.5, xPercent:-16, yPercent:-4, duration:1.3, ease:"power1.in"}, 1.9);
+  tl.fromTo("#fabric", {autoAlpha:0, xPercent:55, rotate:4}, {autoAlpha:1, xPercent:-8, rotate:0, duration:1.1, ease:"power1.in"}, 2.15);
+  tl.to("#fabric", {scale:1.7, xPercent:-34, duration:0.9, ease:"power1.in"}, 3.2);
+
+  /* ---- 2 GRAFT ---- */
+  cut(0, 3.55, 0.8);
+  tl.fromTo(shot(1), {scale:1.35, xPercent:5}, {scale:1.08, xPercent:0, duration:2.2}, 3.55);
+  fadeIn(beat("graftText"), 4.15, 0.6);
+  fadeOut(beat("graftText"), 5.55, 0.4);
+
+  /* ---- 3 CANOPY PICK ---- */
+  cut(1, 5.85, 0.8);
+  tl.fromTo(shot(2), {scale:1.18, yPercent:2}, {scale:1.34, yPercent:-2, duration:2.4}, 5.85);
+  fadeIn(beat("pickText"), 6.45, 0.6);
+  fadeOut(beat("pickText"), 7.95, 0.4);
+
+  /* ---- 4 KEEPER ---- */
+  cut(2, 8.25, 0.8);
+  tl.fromTo(shot(3), {scale:1.06, xPercent:-2}, {scale:1.3, xPercent:4, duration:2.4}, 8.25);
+  fadeIn(beat("keeperText"), 8.85, 0.6);
+  fadeOut(beat("keeperText"), 10.35, 0.4);
+
+  /* ---- 5 SPLIT ---- */
+  cut(3, 10.65, 0.8);
+  tl.fromTo(scenes[4].querySelectorAll(".half"), {scale:1.22}, {scale:1.05, duration:1.6}, 10.65);
+  fadeIn(beat("splitText"), 11.2, 0.6);
+  fadeOut(beat("splitText"), 12.45, 0.4);
+  tl.to("#splitBlue", {opacity:1, duration:0.7}, 12.7);
+  tl.to(scenes[4].querySelector(".half.l"), {xPercent:-46, rotate:-3, duration:1.0, ease:"power1.in"}, 12.7);
+  tl.to(scenes[4].querySelector(".half.r"), {xPercent:46, rotate:3, duration:1.0, ease:"power1.in"}, 12.7);
+
+  /* ---- 6 BLUE SKILLS ---- */
+  cut(4, 13.35, 0.7);
+  fadeIn(beat("skillText"), 13.9, 0.6);
+  tl.fromTo(beat("skillCloud"), {autoAlpha:0, x:40}, {autoAlpha:1, x:0, duration:0.9}, 14.0);
+  tl.to(beat("skillCloud"), {x:-26, duration:1.4}, 14.9);
+  fadeOut(beat("skillText"), 15.75, 0.4);
+
+  /* ---- 7 SCAFFOLD ---- */
+  cut(5, 16.05, 0.8);
+  tl.fromTo(shot(6), {scale:1.28, yPercent:4}, {scale:1.08, yPercent:0, duration:2.4}, 16.05);
+  fadeIn(beat("scaffoldText"), 16.65, 0.6);
+  fadeOut(beat("scaffoldText"), 18.15, 0.4);
+
+  /* ---- 8 PLAN + WASH ---- */
+  cut(6, 18.45, 0.8);
+  tl.fromTo(shot(7), {scale:1.3, xPercent:4}, {scale:1.06, xPercent:0, duration:2.2}, 18.45);
+  fadeIn(beat("planText"), 19.05, 0.6);
+  fadeOut(beat("planText"), 20.55, 0.4);
+  tl.fromTo("#wash", {opacity:0, yPercent:102}, {opacity:1, yPercent:0, duration:1.1, ease:"power1.in"}, 20.7);
+
+  /* ---- 9 POTTED / GAMES ---- */
+  cut(7, 21.45, 0.8);
+  tl.fromTo(shot(8), {scale:1.1, xPercent:2}, {scale:1.26, xPercent:-2, duration:2.4}, 21.45);
+  fadeIn(beat("pottedHead"), 22.0, 0.6);
+  fadeIn(beat("pottedPara"), 22.3, 0.6);
+  fadeOut(beat("pottedHead"), 23.55, 0.4);
+  fadeOut(beat("pottedPara"), 23.55, 0.4);
+
+  /* ---- 10 CS2 ---- */
+  cut(8, 23.85, 0.8);
+  tl.fromTo(shot(9), {scale:1.22, xPercent:3}, {scale:1.06, xPercent:0, duration:2.6}, 23.85);
+  fadeIn(beat("cs2Head"), 24.35, 0.55);
+  tl.set(beat("cs2Name"), {autoAlpha:1}, 24.55);
+  tl.fromTo("#cs2name .ch",
+    {opacity:0, y:26, filter:"blur(6px)"},
+    {opacity:1, y:0, filter:"blur(0px)", duration:0.42, stagger:0.07, ease:"power2.out"}, 24.55);
+  tl.fromTo("#cs2name", {x:0}, {x:2, duration:0.05, repeat:3, yoyo:true}, 25.55);
+  tl.call(function(){
+    var x = document.getElementById("cs2x"), c = document.getElementById("crosshair");
+    var r = x.getBoundingClientRect();
+    c.style.left = (r.left + r.width/2) + "px";
+    c.style.top = (r.top + r.height/2) + "px";
+  }, null, 25.5);
+  tl.fromTo("#crosshair", {autoAlpha:0, scale:2.4, rotate:-24}, {autoAlpha:1, scale:1, rotate:0, duration:0.55, ease:"power2.out"}, 25.6);
+  tl.to("#crosshair", {autoAlpha:0.35, duration:0.5}, 26.3);
+  fadeIn(document.getElementById("scope"), 25.9, 0.6, 24);
+  fadeOut(beat("cs2Head"), 26.75, 0.4);
+  fadeOut(beat("cs2Name"), 26.75, 0.4);
+  fadeOut(document.getElementById("scope"), 26.75, 0.4);
+  tl.to("#crosshair", {autoAlpha:0, duration:0.3}, 26.75);
+
+  /* ---- 11 BRANCHES FAQ ---- */
+  cut(9, 27.05, 0.8);
+  tl.fromTo(scenes[10].querySelectorAll(".half"), {scale:1.16}, {scale:1.04, duration:2.0}, 27.05);
+  fadeIn(beat("faqText"), 27.65, 0.65, 20);
+  fadeOut(beat("faqText"), 29.45, 0.4);
+  /* branches part, push through cloud */
+  tl.to(scenes[10].querySelector(".half.l"), {xPercent:-52, duration:1.15, ease:"power1.in"}, 29.7);
+  tl.to(scenes[10].querySelector(".half.r"), {xPercent:52, duration:1.15, ease:"power1.in"}, 29.7);
+  tl.fromTo("#cloudZoom", {autoAlpha:0, scale:0.7}, {autoAlpha:1, scale:1.5, duration:0.95, ease:"power1.out"}, 29.6);
+
+  /* ---- 12 STEPS CONSTELLATION ---- */
+  cut(10, 30.75, 0.8);
+  tl.to("#cloudZoom", {autoAlpha:0, duration:0.5}, 30.9);
+  tl.fromTo(shot(11), {scale:1.18, yPercent:3}, {scale:1.04, yPercent:0, duration:2.6}, 30.75);
+  fadeIn(beat("contactHead"), 31.3, 0.6);
+  var lines = document.querySelectorAll("#stars line");
+  lines.forEach(function(line, i){
+    var len = line.getTotalLength ? line.getTotalLength() : 300;
+    line.style.strokeDasharray = len;
+    line.style.strokeDashoffset = len;
+    tl.to(line, {strokeDashoffset:0, duration:0.55, ease:"power1.inOut"}, 31.45 + i*0.13);
+  });
+  tl.fromTo("#stars circle", {opacity:0, scale:0.4, transformOrigin:"center"},
+    {opacity:1, scale:1, duration:0.4, stagger:0.11, ease:"back.out(2)"}, 31.45);
+  fadeIn(beat("contactCards"), 32.15, 0.65, 26);
+  fadeOut(beat("contactHead"), 33.55, 0.4);
+  fadeOut(beat("contactCards"), 33.55, 0.4);
+  tl.to("#stars", {autoAlpha:0, duration:0.45}, 33.55);
+
+  /* ---- 13 HARVEST ---- */
+  cut(11, 33.85, 0.8);
+  tl.fromTo(shot(12), {scale:1.14, xPercent:2}, {scale:1.05, xPercent:0, duration:3.0}, 33.85);
+  var picker = document.getElementById("picker");
+  tl.fromTo(picker, {xPercent:-130, y:0}, {xPercent:(portrait?6:38), duration:1.5, ease:"power1.inOut"}, 34.15);
+  tl.to(picker, {y:-12, duration:0.19, repeat:7, yoyo:true, ease:"sine.inOut"}, 34.15);
+  tl.to(picker, {rotate:-2.5, transformOrigin:"50% 100%", duration:0.5}, 35.75);
+  var pear = document.getElementById("pear");
+  tl.fromTo(pear, {autoAlpha:0, y:-46, rotate:-8}, {autoAlpha:1, y:0, rotate:4, duration:0.62, ease:"bounce.out"}, 35.95);
+  leaves.forEach(function(leaf, i){
+    tl.fromTo(leaf, {autoAlpha:0, x:0, y:0, rotate:0},
+      {autoAlpha:0.95, x:(Math.random()*170-85), y:120+Math.random()*190, rotate:Math.random()*320-160,
+       duration:1.15, ease:"power1.out"}, 36.0 + i*0.02);
+    tl.to(leaf, {autoAlpha:0, duration:0.4}, 36.95 + i*0.02);
+  });
+  fadeIn(beat("harvestText"), 36.35, 0.6);
+  fadeOut(beat("harvestText"), 37.75, 0.4);
+  tl.to([picker, pear], {autoAlpha:0, duration:0.45}, 37.8);
+
+  /* ---- 14 FINAL ---- */
+  cut(12, 38.05, 0.9);
+  tl.fromTo(shot(13), {scale:1.16}, {scale:1.03, duration:2.6}, 38.05);
+  tl.fromTo("#finalLogo", {autoAlpha:0, y:26}, {autoAlpha:1, y:0, duration:0.8, ease:"power2.out"}, 38.55);
+  fadeIn(document.getElementById("finalLinks"), 39.15, 0.6, 18);
+  fadeIn(beat("finalFoot"), 39.4, 0.6, 10);
+  tl.to({}, {duration:1.1}, 39.9); /* hold */
+
+  /* deep-link / test hook: ?beat=N jumps the film */
+  var m = /[?&]beat=(\d+(?:\.\d+)?)/.exec(location.search);
+  if(m){
+    var st = tl.scrollTrigger;
+    requestAnimationFrame(function(){
+      var y = st.start + (st.end - st.start) * Math.min(1, parseFloat(m[1]) / tl.duration());
+      window.scrollTo(0, y);
+    });
+  }
 })();
 </script>
 </body>
