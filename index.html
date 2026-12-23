@@ -10,7 +10,7 @@
 <meta property="og:description" content="LL.B · Builder · Mars Ai Assistant 🔥">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8c4 10-8 14-14 24C28 45 24 58 30 74c5 13 16 18 20 18s15-5 20-18c6-16 2-29-6-42C58 22 46 18 50 8z' fill='%23d9a441'/%3E%3C/svg%3E">
 <!-- RELEASE VERSION: bump ?v= on fonts.css/assets.js/vendor.js EVERY release, or phones serve stale cached assets against new HTML (Harvest bug, 2026-12-23). -->
-<link rel="stylesheet" href="fonts.css?v=20261223-v4">
+<link rel="stylesheet" href="fonts.css?v=20261223-v5">
 <style>
 :root{
   --blue:#0057d9; --blue2:#0a6cff; --deep:#003d99; --cream:#f7f2e7; --paper:#fbf8f1;
@@ -198,7 +198,64 @@ h2{font-size:clamp(42px,11.5vw,96px)}
 .game-card .orb{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:27px;
   background:radial-gradient(circle at 32% 28%,#ffe9ad,var(--gold) 58%,#9a6c1c);box-shadow:0 16px 34px rgba(0,30,90,.45)}
 
-/* 11 faq */
+/* 11 cs2 — Aura×Farmer */
+#cs2{justify-content:flex-end;background:#050b18}
+#cs2 .bg{object-position:42% 42%}
+#cs2 .veil{background:linear-gradient(180deg,rgba(3,10,26,.62),rgba(3,10,26,.08) 38%,rgba(3,8,22,.88) 88%),linear-gradient(100deg,rgba(255,122,26,.16),transparent 55%)}
+#cs2 .micro{color:#ffb26b}
+#cs2 h2{text-shadow:0 2px 34px rgba(0,0,0,.65)}
+#cs2 .script{color:#ff8a2a}
+.cs2-layout{display:grid;gap:26px;align-items:end}
+.username{position:relative;display:inline-block;margin-top:26px;padding:10px 4px;overflow:visible;
+  font-family:var(--sans);font-weight:800;letter-spacing:.01em;line-height:1;
+  font-size:clamp(38px,11.4vw,88px);color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.7)}
+.username .ch{display:inline-block;opacity:0;transform:translateY(26px) rotate(4deg);filter:blur(6px)}
+.username.in .ch{animation:ch-in .72s cubic-bezier(.16,.84,.24,1) forwards;animation-delay:calc(var(--i)*.075s)}
+@keyframes ch-in{to{opacity:1;transform:none;filter:blur(0)}}
+.username .x{position:relative;color:#ff8a2a;text-shadow:0 0 18px rgba(255,138,42,.95),0 0 44px rgba(255,122,26,.55)}
+.username.in .x{animation:ch-in .72s cubic-bezier(.16,.84,.24,1) forwards,x-pulse 2.6s ease-in-out 1.5s infinite;
+  animation-delay:calc(var(--i)*.075s),1.5s}
+@keyframes x-pulse{0%,100%{text-shadow:0 0 14px rgba(255,138,42,.75),0 0 34px rgba(255,122,26,.4)}
+  50%{text-shadow:0 0 26px rgba(255,160,60,1),0 0 64px rgba(255,122,26,.8)}}
+.crosshair{position:absolute;left:50%;top:52%;width:1.35em;height:1.35em;pointer-events:none;
+  transform:translate(calc(-50% + 90px),calc(-50% - 64px)) scale(1.7) rotate(-24deg);opacity:0}
+.crosshair::before{content:"";position:absolute;inset:18%;border:1.5px solid rgba(255,150,60,.95);border-radius:50%;
+  box-shadow:0 0 16px rgba(255,138,42,.55)}
+.crosshair i{position:absolute;background:rgba(255,170,80,.95)}
+.crosshair i:nth-child(1){left:50%;top:0;width:1.5px;height:26%}
+.crosshair i:nth-child(2){left:50%;bottom:0;width:1.5px;height:26%}
+.crosshair i:nth-child(3){top:50%;left:0;height:1.5px;width:26%}
+.crosshair i:nth-child(4){top:50%;right:0;height:1.5px;width:26%}
+.username.in .crosshair{animation:cross-settle 1.15s cubic-bezier(.16,.84,.24,1) .55s forwards}
+@keyframes cross-settle{0%{opacity:0;transform:translate(calc(-50% + 90px),calc(-50% - 64px)) scale(1.7) rotate(-24deg)}
+  35%{opacity:1}100%{opacity:.92;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.username::before,.username::after{content:attr(data-text);position:absolute;left:4px;top:10px;opacity:0;pointer-events:none;white-space:nowrap}
+.username::before{color:#ff8a2a}.username::after{color:#57c8ff}
+.username.in::before{animation:glitch-a .46s steps(2,end) .95s 1}
+.username.in::after{animation:glitch-b .46s steps(2,end) .95s 1}
+@keyframes glitch-a{0%{opacity:.85;transform:translate(-4px,2px);clip-path:inset(8% 0 52% 0)}
+  50%{opacity:.7;transform:translate(4px,-2px);clip-path:inset(48% 0 12% 0)}100%{opacity:0;transform:none}}
+@keyframes glitch-b{0%{opacity:.8;transform:translate(4px,-2px);clip-path:inset(55% 0 6% 0)}
+  50%{opacity:.65;transform:translate(-4px,2px);clip-path:inset(12% 0 58% 0)}100%{opacity:0;transform:none}}
+.username .shimmer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.username .shimmer::before{content:"";position:absolute;top:-20%;bottom:-20%;width:34%;left:-45%;
+  background:linear-gradient(100deg,transparent,rgba(255,205,120,.5),rgba(255,255,255,.75),transparent);
+  transform:skewX(-18deg);mix-blend-mode:screen}
+.username.in .shimmer::before{animation:shimmer-sweep 1.5s ease 1.55s 1 forwards}
+@keyframes shimmer-sweep{to{left:125%}}
+.cs2-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;max-width:640px}
+.cs2-cards div{border:1px solid rgba(255,178,107,.45);background:rgba(4,12,30,.58);backdrop-filter:blur(8px);
+  border-radius:16px;padding:14px 13px;min-width:0}
+.cs2-cards span{display:block;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#ffb26b}
+.cs2-cards b{display:block;margin-top:7px;font-family:var(--serif);font-weight:500;font-size:16.5px;line-height:1.18}
+.cs2-cards div:nth-child(2) b{font-size:14.5px;white-space:nowrap;letter-spacing:-.01em}
+#cs2 .body{text-shadow:0 1px 14px rgba(0,0,0,.85)}
+.scope-shot{border-radius:22px;overflow:hidden;border:1px solid rgba(255,178,107,.4);
+  box-shadow:0 30px 64px rgba(0,0,0,.55);height:27svh}
+.scope-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+#cs2 .tick{right:22px;bottom:calc(16px + env(safe-area-inset-bottom));color:#ffb26b}
+
+/* 12 faq */
 #faq{justify-content:flex-start;padding-top:110px}
 #faq .bg{object-position:50% 22%}
 #faq .veil{background:linear-gradient(180deg,rgba(0,45,120,.34),rgba(0,55,150,.30) 45%,rgba(0,40,110,.82) 98%)}
@@ -295,6 +352,12 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   .game-card{max-width:620px}
   #counter{left:34px}
 
+  #cs2 .bg{object-position:50% 38%}
+  .cs2-layout{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:5vw}
+  .cs2-cards b{font-size:19px}
+  .cs2-cards div:nth-child(2) b{font-size:19px}
+  .scope-shot{height:64svh;border-radius:999px 999px 22px 22px}
+  .scope-shot img{object-position:50% 45%}
   #harvest .bg{object-position:50% 50%}
   .harvest-copy{left:6vw;top:32svh;max-width:36vw}
   .picker-wrap{left:43.4vw;bottom:6svh;height:64svh}
@@ -307,6 +370,9 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   .reveal{opacity:1;transform:none}
   #curtain{display:none}
+  .username .ch,.username.in .ch,.username.in .x{opacity:1;transform:none;filter:none;animation:none}
+  .username::before,.username::after,.username .shimmer{display:none}
+  .crosshair,.username.in .crosshair{opacity:.92;transform:translate(-50%,-50%);animation:none}
 }
 </style>
 </head>
@@ -321,7 +387,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <a class="logo" href="#hero" aria-label="Mars home"><b>m</b>.</a>
   <a class="pill" href="https://t.me/zevax" target="_blank" rel="noopener">Say hello <span class="arr">↗</span></a>
 </header>
-<div id="counter">01 / 14</div>
+<div id="counter">01 / 15</div>
 
 <main>
 <!-- 1 HERO -->
@@ -438,7 +504,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
       <div><span>Platform</span><b>Telegram Bots</b></div>
       <div><span>Platform</span><b>Mini Apps</b></div>
       <div><span>Device</span><b>Android</b></div>
-      <div><span>Shipping</span><b>GitHub Pages</b></div>
+      <div><span>Shipping</span><b>Live Websites</b></div>
     </div>
   </div>
 </section>
@@ -486,7 +552,31 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   </div>
 </section>
 
-<!-- 11 FAQ -->
+<!-- 11 CS2 — Aura×Farmer -->
+<section class="scene" id="cs2" data-particles="dust">
+  <img class="bg" data-asset="cs2" data-parallax alt="Tactical operator silhouette in a sunlit dusty old-town alley" loading="lazy">
+  <div class="veil"></div>
+  <div class="inner cs2-layout">
+    <div>
+      <p class="micro reveal">Counter-Strike 2</p>
+      <h2 class="reveal d1" style="margin-top:12px">Aura,<br><span class="script">farmed.</span></h2>
+      <div class="username" data-username data-text="Aura×Farmer" role="img" aria-label="CS2 username Aura×Farmer"><span class="ch" style="--i:0">A</span><span class="ch" style="--i:1">u</span><span class="ch" style="--i:2">r</span><span class="ch" style="--i:3">a</span><span class="ch x" style="--i:4">×<span class="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="ch" style="--i:5">F</span><span class="ch" style="--i:6">a</span><span class="ch" style="--i:7">r</span><span class="ch" style="--i:8">m</span><span class="ch" style="--i:9">e</span><span class="ch" style="--i:10">r</span><span class="shimmer" aria-hidden="true"></span></div>
+      <p class="body reveal d2" style="margin-top:14px">When the work is done, Mars queues up. Dust in the air, angles held,
+        economy respected — the same patience he builds with, brought to every round.</p>
+      <div class="cs2-cards reveal d3">
+        <div><span>Game</span><b>Counter-Strike 2</b></div>
+        <div><span>Player</span><b>Aura×Farmer</b></div>
+        <div><span>Mode</span><b>Competitive spirit</b></div>
+      </div>
+    </div>
+    <div class="scope-shot reveal d2">
+      <img data-asset="scope" alt="Gloved hands holding a scoped rifle over a dusty desert-town site" loading="lazy">
+    </div>
+  </div>
+  <span class="tick">03 — THE ARENA</span>
+</section>
+
+<!-- 12 FAQ -->
 <section class="scene" id="faq" data-particles="dust">
   <img class="bg" data-asset="canopy" data-parallax alt="Pear branches framing a blue sky" loading="lazy">
   <div class="veil"></div>
@@ -514,7 +604,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   </div>
 </section>
 
-<!-- 12 CONTACT -->
+<!-- 13 CONTACT -->
 <section class="scene" id="contact" data-particles="stars">
   <img class="figure" data-asset="hero" alt="" loading="lazy" aria-hidden="true">
   <div class="inner">
@@ -527,14 +617,12 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
         <div><span>The bot</span><b>@MarsAi_X_Bot</b></div><span class="arr">↗</span></a>
       <a class="glass reveal" href="https://t.me/nmb_xD" target="_blank" rel="noopener">
         <div><span>Channel</span><b>N M B Universe</b></div><span class="arr">↗</span></a>
-      <a class="glass reveal d1" href="https://github.com/SaintOfBengal" target="_blank" rel="noopener">
-        <div><span>GitHub</span><b>SaintOfBengal</b></div><span class="arr">↗</span></a>
     </div>
   </div>
 </section>
 
 
-<!-- 13 HARVEST — walk under the tree, pick the pear -->
+<!-- 14 HARVEST — walk under the tree, pick the pear -->
 <section class="scene" id="harvest" data-particles="leaves">
   <img class="bg" data-asset="tree" data-harvest-bg data-eager alt="Golden pear tree canopy framing a blue sky above marble steps" loading="eager">
   <div class="veil"></div>
@@ -571,10 +659,10 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     <p class="body">Mars picks what he grows — every bot, app and idea,
       gathered by hand when it is ripe.</p>
   </div>
-  <span class="tick">03 — THE HARVEST</span>
+  <span class="tick">04 — THE HARVEST</span>
 </section>
 
-<!-- 14 FINAL -->
+<!-- 15 FINAL -->
 <section class="scene" id="final" data-particles="stars">
   <img class="bg" data-asset="canopy" data-parallax alt="Golden pears framing a blue sky" loading="lazy">
   <div class="veil"></div>
@@ -591,8 +679,8 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 </section>
 </main>
 
-<script src="assets.js?v=20261223-v4"></script>
-<script src="vendor.js?v=20261223-v4"></script>
+<script src="assets.js?v=20261223-v5"></script>
+<script src="vendor.js?v=20261223-v5"></script>
 <script>
 (function(){
   "use strict";
@@ -626,7 +714,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     function(img){ return !assetFor(img); });
   if(missing){
     var retry = document.createElement("script");
-    retry.src = "assets.js?v=20261223-v4&retry=" + Date.now();
+    retry.src = "assets.js?v=20261223-v5&retry=" + Date.now();
     retry.onload = function(){
       document.querySelectorAll("img[data-asset]").forEach(function(img){
         if(img.hasAttribute("data-eager") || img.getAttribute("fetchpriority") === "high") assign(img);
@@ -643,6 +731,20 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add("in"); });
   }, {threshold: .18});
   document.querySelectorAll(".reveal").forEach(function(el){ revealIO.observe(el); });
+
+  /* CS2 username: letter reveal + crosshair settle, once, on scroll into view */
+  var username = document.querySelector("[data-username]");
+  if(username){
+    if(reduced) username.classList.add("in");
+    else{
+      var userIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ username.classList.add("in"); userIO.disconnect(); }
+        });
+      }, {threshold: .45});
+      userIO.observe(username);
+    }
+  }
 
   var sceneIO = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
