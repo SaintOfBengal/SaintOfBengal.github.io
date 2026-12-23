@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mars — LL.B · Builder of Mars Ai Assistant 🔥</title>
-<meta name="description" content="Mars (Asif Iqbal) — LL.B, Telegram bot and Mini App builder. Creator of Mars Ai Assistant, working with StarOs.">
+<meta name="description" content="Hey, I'm Mars (Asif Iqbal). LL.B student, and I build Mars Ai Assistant and its Mini App on Telegram, with StarOs beside me.">
 <meta name="theme-color" content="#0057d9">
 <meta property="og:title" content="mars.">
 <meta property="og:description" content="LL.B · Builder · Mars Ai Assistant 🔥">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8c4 10-8 14-14 24C28 45 24 58 30 74c5 13 16 18 20 18s15-5 20-18c6-16 2-29-6-42C58 22 46 18 50 8z' fill='%23d9a441'/%3E%3C/svg%3E">
 <!-- RELEASE VERSION: bump ?v= on fonts.css/assets.js/vendor.js EVERY release, or phones serve stale cached assets against new HTML (Harvest bug, 2026-12-23). -->
-<link rel="stylesheet" href="fonts.css?v=20261223-v5">
+<link rel="stylesheet" href="fonts.css?v=20261223-v6">
 <style>
 :root{
   --blue:#0057d9; --blue2:#0a6cff; --deep:#003d99; --cream:#f7f2e7; --paper:#fbf8f1;
@@ -41,7 +41,7 @@ body.on-light .frame b{color:var(--ink)}
   transition:transform .35s cubic-bezier(.2,.9,.2,1),background .3s}
 .pill:hover{background:var(--red);transform:translateY(-2px)}
 .pill .arr{font-size:11px;letter-spacing:0}
-#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:70}
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);will-change:transform;background:var(--gold);z-index:70}
 #counter{position:fixed;left:18px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;
   font-size:10px;letter-spacing:.3em;color:#fff;transition:color .45s ease}
 #particles{position:fixed;inset:0;z-index:40;pointer-events:none}
@@ -69,7 +69,7 @@ h2{font-size:clamp(42px,11.5vw,96px)}
 .lede{font-family:var(--serif);font-size:clamp(19px,5.2vw,26px);font-weight:400;line-height:1.35;max-width:34ch}
 .body{font-size:13.5px;line-height:1.75;max-width:44ch;opacity:.94}
 .rule{width:56px;height:1px;background:currentColor;opacity:.6;margin:22px 0}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.16,.84,.24,1)}
+.reveal{opacity:0;transform:translate3d(0,28px,0);will-change:opacity,transform;transition:opacity .9s ease,transform 1s cubic-bezier(.16,.84,.24,1)}
 .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
@@ -100,13 +100,13 @@ h2{font-size:clamp(42px,11.5vw,96px)}
   font-size:9px;letter-spacing:.4em;text-transform:uppercase;opacity:.9}
 .scroll-cue::after{content:"";display:block;width:1px;height:52px;background:#fff;margin:10px auto 0;animation:drip 2.2s ease-in-out infinite;transform-origin:top}
 @keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-#curtain{position:absolute;inset:-10% -30%;z-index:5;pointer-events:none;transform:translateX(112%) skewX(-14deg);
+#curtain{will-change:transform;position:absolute;inset:-10% -30%;z-index:5;pointer-events:none;transform:translateX(112%) skewX(-14deg);
   background:linear-gradient(100deg,rgba(255,255,255,.25),transparent 40%,rgba(90,105,120,.18) 75%),repeating-linear-gradient(93deg,#d7dbde 0 6px,#eceef0 6px 14px,#cdd2d7 14px 20px,#e4e7ea 20px 30px);
   box-shadow:-40px 0 80px rgba(0,30,90,.35)}
 
 /* 2 curtain / about */
 #about{background:linear-gradient(180deg,var(--blue2),var(--blue) 55%,var(--deep))}
-.fabric{position:absolute;inset:-22% -60%;z-index:1;transform:rotate(24deg);
+.fabric{will-change:transform;position:absolute;inset:-22% -60%;z-index:1;transform:rotate(24deg);
   background:linear-gradient(100deg,rgba(255,255,255,.35),transparent 45%,rgba(140,115,70,.16) 80%),repeating-linear-gradient(90deg,#ddd6c7 0 6px,#f0e9da 6px 15px,#d2c8b2 15px 21px,#e9e1cf 21px 32px);
   box-shadow:0 30px 90px rgba(0,30,90,.4);opacity:.96}
 #about .inner{margin-top:27svh}
@@ -273,7 +273,7 @@ details .soon{font-family:var(--script);font-size:27px;color:#ffe2a1}
 #contact .figure{position:absolute;left:-24%;bottom:0;width:88%;height:62%;object-fit:cover;object-position:78% 30%;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%);opacity:.5}
 .glass-grid{display:grid;gap:12px;margin-top:34px;position:relative;z-index:3}
-.glass{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px;border-radius:20px;
+.glass{-webkit-backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px;border-radius:20px;
   border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.13);backdrop-filter:blur(10px);
   transition:transform .35s cubic-bezier(.2,.9,.2,1),background .3s}
 .glass:hover{transform:translateY(-3px);background:rgba(255,255,255,.22)}
@@ -396,11 +396,11 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <div class="veil"></div><div id="curtain"></div>
   <div class="inner">
     <p class="micro reveal in">Asif Iqbal <span class="dot">·</span> LL.B <span class="dot">·</span> Builder</p>
-    <h1 class="reveal in d1">Mars makes<br>things <span class="script">appear.</span></h1>
-    <p class="lede reveal in d2">Not only law — a builder of bots, Mini Apps and small universes on Telegram.</p>
+    <h1 class="reveal in d1">I'm Mars.<br>I build <span class="script">things.</span></h1>
+    <p class="lede reveal in d2">Law student by day, builder the rest of the time. Bots, Mini Apps, small universes on Telegram — that's my thing.</p>
     <div class="cta-row reveal in d3">
       <a class="pill" href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener">Open Mars Ai 🔥 <span class="arr">↗</span></a>
-      <a class="ghost" href="#about">The story ↓</a>
+      <a class="ghost" href="#about">My story ↓</a>
     </div>
   </div>
   <div class="scroll-cue">Scroll</div>
@@ -411,10 +411,11 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <div class="fabric" data-fabric></div>
   <span class="tick" style="left:22px;top:110px">01 — ABOUT</span>
   <div class="inner"><div class="card reveal">
-    <p class="micro">The two crafts</p>
+    <p class="micro">A little about me</p>
     <h2 style="margin-top:14px">Law in one hand,<br><span class="script">code</span> in the other.</h2>
-    <p class="body">I am Mars — also Asif Iqbal. An LL.B by training and a builder by obsession:
-      Telegram bots, Mini Apps and the systems behind them, made phone-first for the people who actually use them.</p>
+    <p class="body">I'm Mars — Asif Iqbal if we're being formal. I study law, and somewhere along the way
+      I fell for building things on Telegram. Bots, Mini Apps, all of it made on my phone,
+      for real people who actually tap the buttons.</p>
     <div class="chips"><span class="chip">LL.B</span><span class="chip">Telegram Bots</span><span class="chip">Mini Apps</span></div>
   </div></div>
 </section>
@@ -424,14 +425,14 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <div class="inner split">
     <div class="arch reveal"><img data-asset="canopy" alt="Golden pears growing on a classical painted branch" loading="lazy"></div>
     <div>
-      <p class="micro reveal">Current development</p>
-      <h2 class="reveal d1" style="margin-top:14px">I graft the idea,<br>then I <span class="script">build it.</span></h2>
-      <p class="body reveal d2" style="margin-top:18px">Every project starts as a small shoot — an idea tied carefully onto a living branch,
-        then pruned, polished and shipped until it bears fruit.</p>
+      <p class="micro reveal">What I'm working on</p>
+      <h2 class="reveal d1" style="margin-top:14px">An idea shows up.<br>Then I <span class="script">build it.</span></h2>
+      <p class="body reveal d2" style="margin-top:18px">Most of my projects start as a random thought at 2am. Then I poke at it, break it,
+        fix it, and keep going until it actually works — and looks good doing it.</p>
       <ul class="big-list reveal d3">
         <li>Mars Ai Assistant 🔥 <span>The bot</span></li>
         <li>MarsAi Mini App <span>The app</span></li>
-        <li>StarOs 🌠 <span>The assistant</span></li>
+        <li>StarOs 🌠 <span>My assistant</span></li>
       </ul>
     </div>
   </div>
@@ -442,9 +443,9 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <img class="bg" data-asset="canopy" data-parallax alt="Pear tree canopy full of golden fruit" loading="lazy">
   <div class="veil"></div>
   <div class="inner">
-    <p class="micro reveal">We build it</p>
+    <p class="micro reveal">The main project</p>
     <h2 class="reveal d1" style="margin-top:12px">Mars Ai<br>Assistant 🔥</h2>
-    <p class="lede reveal d2" style="margin-top:14px">One bot. A whole galaxy inside.</p>
+    <p class="lede reveal d2" style="margin-top:14px">My bot. Honestly, it's got everything in it.</p>
     <div class="feat reveal d3">
       <div><span>Ask</span><b>Live AI</b></div>
       <div><span>Listen</span><b>Music Galaxy</b></div>
@@ -461,12 +462,12 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 <section class="scene cream" id="staros" data-particles="none">
   <div class="inner split">
     <div>
-      <p class="micro reveal">The assistant</p>
-      <h2 class="reveal d1" style="margin-top:14px">StarOs 🌠 shares<br>in what it <span class="script">earns.</span></h2>
-      <p class="body reveal d2" style="margin-top:18px">Behind MarsAi stands StarOs — my assistant and building partner.
-        Every feature, fix and late-night idea passes through the same careful hands before it reaches you.</p>
+      <p class="micro reveal">My partner in crime</p>
+      <h2 class="reveal d1" style="margin-top:14px">StarOs 🌠 builds<br>right beside <span class="script">me.</span></h2>
+      <p class="body reveal d2" style="margin-top:18px">StarOs is my assistant and building partner. Every feature, every fix, every 3am idea —
+        we go through it together before it reaches you. Nothing ships unchecked.</p>
       <div class="rule reveal d2"></div>
-      <p class="lede reveal d3">“Best work, always —<br>never the shortcut.”</p>
+      <p class="lede reveal d3">“Best work, always.<br>No shortcuts.”</p>
     </div>
     <div class="arch reveal d1"><img data-asset="keeper" alt="Classical figure in a green robe holding a golden pear" loading="lazy"></div>
   </div>
@@ -475,8 +476,8 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 <!-- 6 TWO HALVES -->
 <section class="scene cream" id="halves" data-particles="none" style="background:var(--paper)">
   <div class="inner center">
-    <p class="micro reveal">One fruit, two halves</p>
-    <h2 class="reveal d1" style="margin-top:12px">Cut it open —<br>both sides are <span class="script">Mars.</span></h2>
+    <p class="micro reveal">Two sides of me</p>
+    <h2 class="reveal d1" style="margin-top:12px">Law brain.<br>Builder <span class="script">hands.</span></h2>
     <div class="halves">
       <figure class="reveal d1">
         <div class="arch"><img data-asset="keeper" alt="Golden pear held with care" loading="lazy" style="object-position:62% 42%"></div>
@@ -484,10 +485,10 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
       </figure>
       <figure class="reveal d2">
         <div class="arch"><img data-asset="builder" alt="Golden pear being built on scaffolding" loading="lazy" style="object-position:40% 50%"></div>
-        <figcaption><b>The Build</b><span>Bots · Apps · Systems</span></figcaption>
+        <figcaption><b>The Building</b><span>Bots · Apps · Systems</span></figcaption>
       </figure>
     </div>
-    <p class="body reveal d3">Argument and architecture. Statute and syntax. The same discipline, wearing two robes.</p>
+    <p class="body reveal d3">Reading statutes in the morning, shipping updates at night. Sounds like two different people. It's just me.</p>
   </div>
 </section>
 
@@ -496,15 +497,15 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <div class="cloud"></div>
   <span class="tick" style="left:22px;top:110px">02 — THE TOOLS</span>
   <div class="inner">
-    <p class="micro reveal">Everything under one roof</p>
-    <h2 class="reveal d1" style="margin-top:14px">The tools<br>of the <span class="script">trade.</span></h2>
+    <p class="micro reveal">What I work with</p>
+    <h2 class="reveal d1" style="margin-top:14px">My usual<br><span class="script">toolbox.</span></h2>
     <div class="skill-rows reveal d2">
       <div><span>Language</span><b>Python</b></div>
       <div><span>Language</span><b>PHP</b></div>
       <div><span>Platform</span><b>Telegram Bots</b></div>
       <div><span>Platform</span><b>Mini Apps</b></div>
       <div><span>Device</span><b>Android</b></div>
-      <div><span>Shipping</span><b>Live Websites</b></div>
+      <div><span>And yes</span><b>Live Websites</b></div>
     </div>
   </div>
 </section>
@@ -514,10 +515,10 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <img class="bg" data-asset="builder" data-parallax alt="Classical figure polishing a giant golden pear on scaffolding" loading="lazy">
   <div class="veil"></div>
   <div class="inner">
-    <p class="micro reveal">Search &amp; software, one discipline</p>
-    <h2 class="reveal d1" style="margin-top:12px">Built big,<br>polished by <span class="script">hand.</span></h2>
-    <p class="body reveal d2" style="margin-top:16px;max-width:40ch">The MarsAi Mini App lives inside Telegram — three worlds,
-      one bottom bar, designed phone-first down to the last pixel.</p>
+    <p class="micro reveal">Inside Telegram</p>
+    <h2 class="reveal d1" style="margin-top:12px">Small screen.<br>Big <span class="script">app.</span></h2>
+    <p class="body reveal d2" style="margin-top:16px;max-width:40ch">The MarsAi Mini App lives inside Telegram — music, utilities and audio books in one place.
+      I built it phone-first because, well, that's how I use it too.</p>
     <div class="tabs reveal d3"><span>♪ Music</span><span>✦ Utilities</span><span>❧ Audio Books</span></div>
   </div>
 </section>
@@ -525,14 +526,14 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 <!-- 9 JOURNEY -->
 <section class="scene" id="journey" data-particles="none">
   <div class="inner center">
-    <p class="micro reveal">The architect's plan</p>
-    <h2 class="reveal d1" style="margin-top:12px">Drawn first.<br>Then <span class="script">grown.</span></h2>
+    <p class="micro reveal">How it went</p>
+    <h2 class="reveal d1" style="margin-top:12px">The short<br><span class="script">version.</span></h2>
     <div class="pear-plan reveal d2"><img data-asset="builder" alt="Golden pear on an architectural plan" loading="lazy"></div>
     <div class="steps reveal d3" style="text-align:left">
-      <div><i>one</i><div><b>The Law</b><p>LL.B — learning how rules, words and people actually work.</p></div></div>
-      <div><i>two</i><div><b>MarsAi</b><p>A Telegram bot and Mini App, grown feature by feature.</p></div></div>
-      <div><i>three</i><div><b>StarOs 🌠</b><p>An assistant beside the work — building, checking, remembering.</p></div></div>
-      <div><i>four</i><div><b>This page</b><p>The portfolio itself — still growing, like everything here.</p></div></div>
+      <div><i>one</i><div><b>The Law</b><p>Studying law. Learning how rules and people actually work.</p></div></div>
+      <div><i>two</i><div><b>MarsAi</b><p>Built a Telegram bot and Mini App, one feature at a time. Still going.</p></div></div>
+      <div><i>three</i><div><b>StarOs 🌠</b><p>My assistant. Builds with me, checks my work, remembers everything.</p></div></div>
+      <div><i>four</i><div><b>This page</b><p>You're looking at it. It'll keep changing, like everything else I make.</p></div></div>
     </div>
   </div>
 </section>
@@ -542,13 +543,13 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <img class="bg" data-asset="hero" data-parallax alt="Classical figure scattering leaves into a blue sky" loading="lazy" style="object-position:76% 40%">
   <div class="veil"></div>
   <div class="inner">
-    <p class="micro reveal">Off the clock</p>
-    <h2 class="reveal d1" style="margin-top:12px">Leaves in the air,<br>boots on the <span class="script">ground.</span></h2>
+    <p class="micro reveal">When I'm not building</p>
+    <h2 class="reveal d1" style="margin-top:12px">Work done?<br>Game <span class="script">on.</span></h2>
     <div class="game-card reveal d2">
       <div><span>Hobby</span><b>Video Games</b><span>PUBG Mobile · Counter-Strike 2 · Euro Truck Simulator 2 · Pragmata</span></div>
       <div class="orb" aria-hidden="true">◎</div>
     </div>
-    <p class="body reveal d3" style="margin-top:18px">Off the clock, Mars is dropping into Erangel, holding angles in CS2, or hauling cargo across Europe.</p>
+    <p class="body reveal d3" style="margin-top:18px">After hours you'll find me in Erangel, holding an angle in CS2, or driving a truck across Europe for no reason at all.</p>
   </div>
 </section>
 
@@ -561,12 +562,12 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
       <p class="micro reveal">Counter-Strike 2</p>
       <h2 class="reveal d1" style="margin-top:12px">Aura,<br><span class="script">farmed.</span></h2>
       <div class="username" data-username data-text="Aura×Farmer" role="img" aria-label="CS2 username Aura×Farmer"><span class="ch" style="--i:0">A</span><span class="ch" style="--i:1">u</span><span class="ch" style="--i:2">r</span><span class="ch" style="--i:3">a</span><span class="ch x" style="--i:4">×<span class="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="ch" style="--i:5">F</span><span class="ch" style="--i:6">a</span><span class="ch" style="--i:7">r</span><span class="ch" style="--i:8">m</span><span class="ch" style="--i:9">e</span><span class="ch" style="--i:10">r</span><span class="shimmer" aria-hidden="true"></span></div>
-      <p class="body reveal d2" style="margin-top:14px">When the work is done, Mars queues up. Dust in the air, angles held,
-        economy respected — the same patience he builds with, brought to every round.</p>
+      <p class="body reveal d2" style="margin-top:14px">This is me in CS2. I queue up, hold my angles, respect the economy — mostly.
+        The patience from building stuff helps more than you'd think.</p>
       <div class="cs2-cards reveal d3">
         <div><span>Game</span><b>Counter-Strike 2</b></div>
         <div><span>Player</span><b>Aura×Farmer</b></div>
-        <div><span>Mode</span><b>Competitive spirit</b></div>
+        <div><span>Mode</span><b>Competitive, mostly</b></div>
       </div>
     </div>
     <div class="scope-shot reveal d2">
@@ -581,35 +582,35 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <img class="bg" data-asset="canopy" data-parallax alt="Pear branches framing a blue sky" loading="lazy">
   <div class="veil"></div>
   <div class="inner">
-    <p class="micro reveal" style="text-align:center">Questions, answered honestly</p>
-    <h2 class="reveal d1" style="margin-top:12px;text-align:center">Asked about <span class="script">Mars</span></h2>
+    <p class="micro reveal" style="text-align:center">Things people ask</p>
+    <h2 class="reveal d1" style="margin-top:12px;text-align:center">Fair <span class="script">questions.</span></h2>
     <div class="faq-list">
       <details class="reveal"><summary>Who is Mars?</summary>
-        <p>Mars — also Asif Iqbal. LL.B, and the builder behind Mars Ai Assistant 🔥 and its Mini App.</p></details>
+        <p>That's me — Mars, also Asif Iqbal. LL.B student, and the person behind Mars Ai Assistant 🔥 and its Mini App.</p></details>
       <details class="reveal d1"><summary>What is MarsAi?</summary>
-        <p>A premium all-in-one Telegram bot — live AI, Music Galaxy, Audio Books, utilities and games.
-           Try it at <a href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener"><u>@MarsAi_X_Bot</u></a>.</p></details>
+        <p>My all-in-one Telegram bot — AI chat, music, audio books, tools and games, all in one place.
+           Try it: <a href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener"><u>@MarsAi_X_Bot</u></a>.</p></details>
       <details class="reveal"><summary>Who is StarOs 🌠?</summary>
-        <p>Mars's assistant and building partner — the hands behind the polish, the memory and the check-before-send.</p></details>
+        <p>My assistant and building partner. StarOs helps me build, checks everything before it ships, and remembers the details I'd forget.</p></details>
       <details class="reveal d1"><summary>How do I reach Mars?</summary>
-        <p>On Telegram at <a href="https://t.me/zevax" target="_blank" rel="noopener"><u>@zevax</u></a>,
-           or through the channel <a href="https://t.me/nmb_xD" target="_blank" rel="noopener"><u>N M B Universe</u></a>.</p></details>
+        <p>Telegram is easiest — <a href="https://t.me/zevax" target="_blank" rel="noopener"><u>@zevax</u></a>.
+           Or drop by my channel, <a href="https://t.me/nmb_xD" target="_blank" rel="noopener"><u>N M B Universe</u></a>.</p></details>
       <details class="reveal"><summary>Favourite movies?</summary>
-        <p>Inglourious Basterds · The Shawshank Redemption · Man of Steel</p></details>
+        <p>The ones I keep going back to: Inglourious Basterds · The Shawshank Redemption · Man of Steel</p></details>
       <details class="reveal d1"><summary>Favourite TV shows?</summary>
         <p>Money Heist · Smallville · Better Call Saul · Breaking Bad · Stranger Things · Code of Law</p></details>
       <details class="reveal"><summary>Hobbies &amp; games?</summary>
-        <p>Video games — PUBG Mobile, Counter-Strike 2, Euro Truck Simulator 2 and Pragmata.</p></details>
+        <p>Video games, mostly — PUBG Mobile, Counter-Strike 2, Euro Truck Simulator 2 and Pragmata.</p></details>
     </div>
   </div>
 </section>
 
 <!-- 13 CONTACT -->
 <section class="scene" id="contact" data-particles="stars">
-  <img class="figure" data-asset="hero" alt="" loading="lazy" aria-hidden="true">
+  <img class="figure" data-asset="hero" data-eager alt="" loading="eager" aria-hidden="true">
   <div class="inner">
-    <p class="micro reveal">Point at a star</p>
-    <h2 class="reveal d1" style="margin-top:12px">Say hello,<br><span class="script">properly.</span></h2>
+    <p class="micro reveal">Say hi</p>
+    <h2 class="reveal d1" style="margin-top:12px">Come say<br><span class="script">hello.</span></h2>
     <div class="glass-grid">
       <a class="glass reveal" href="https://t.me/zevax" target="_blank" rel="noopener">
         <div><span>Telegram</span><b>@zevax</b></div><span class="arr">↗</span></a>
@@ -655,9 +656,9 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <div class="burst" aria-hidden="true"></div>
   <div class="harvest-copy">
     <p class="micro">The harvest</p>
-    <h2>Grown, then<br><span class="script">gathered.</span></h2>
-    <p class="body">Mars picks what he grows — every bot, app and idea,
-      gathered by hand when it is ripe.</p>
+    <h2>Built it.<br><span class="script">Picked it.</span></h2>
+    <p class="body">That's kind of how I work. Grow the thing, look after it,
+      pick it when it's ripe.</p>
   </div>
   <span class="tick">04 — THE HARVEST</span>
 </section>
@@ -669,18 +670,18 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   <div class="inner">
     <div class="cloud reveal"></div>
     <div class="brand reveal d1">mars.</div>
-    <p class="lede reveal d2">LL.B · Builder · Mars Ai Assistant 🔥<br>with StarOs 🌠 beside the work.</p>
+    <p class="lede reveal d2">LL.B · Builder · Mars Ai Assistant 🔥<br>StarOs 🌠 was here too.</p>
     <div class="cta-row reveal d3">
       <a class="pill" href="https://t.me/MarsAi_X_Bot" target="_blank" rel="noopener">Open the bot <span class="arr">↗</span></a>
       <a class="ghost" href="#hero">Back to top ↑</a>
     </div>
-    <footer>© Mars · Asif Iqbal<br>Built phone-first · Grown, not made</footer>
+    <footer>© Mars · Asif Iqbal<br>Made on a phone · Still growing</footer>
   </div>
 </section>
 </main>
 
-<script src="assets.js?v=20261223-v5"></script>
-<script src="vendor.js?v=20261223-v5"></script>
+<script src="assets.js?v=20261223-v6"></script>
+<script src="vendor.js?v=20261223-v6"></script>
 <script>
 (function(){
   "use strict";
@@ -714,7 +715,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     function(img){ return !assetFor(img); });
   if(missing){
     var retry = document.createElement("script");
-    retry.src = "assets.js?v=20261223-v5&retry=" + Date.now();
+    retry.src = "assets.js?v=20261223-v6&retry=" + Date.now();
     retry.onload = function(){
       document.querySelectorAll("img[data-asset]").forEach(function(img){
         if(img.hasAttribute("data-eager") || img.getAttribute("fetchpriority") === "high") assign(img);
@@ -727,10 +728,29 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
   var counter = document.getElementById("counter");
   var mode = "dust";
+  var pending = Array.prototype.slice.call(document.querySelectorAll(".reveal:not(.in)"));
+  function revealEl(el){ el.classList.add("in"); }
   var revealIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add("in"); });
-  }, {threshold: .18});
-  document.querySelectorAll(".reveal").forEach(function(el){ revealIO.observe(el); });
+    entries.forEach(function(e){ if(e.isIntersecting) revealEl(e.target); });
+  }, {threshold: 0, rootMargin: "0px 0px -6% 0px"});
+  pending.forEach(function(el){ revealIO.observe(el); });
+  /* failsafe: content must never stay invisible if IO callbacks are delayed
+     by a fast fling / busy main thread (scene 13 blue-screen bug) */
+  var sweepQueued = false;
+  function sweep(){
+    sweepQueued = false;
+    pending = pending.filter(function(el){
+      if(el.classList.contains("in")) return false;
+      var r = el.getBoundingClientRect();
+      if(r.top < innerHeight * .94 && r.bottom > 0){ revealEl(el); return false; }
+      return true;
+    });
+  }
+  function queueSweep(){ if(!sweepQueued){ sweepQueued = true; requestAnimationFrame(sweep); } }
+  addEventListener("scroll", queueSweep, {passive: true});
+  addEventListener("resize", queueSweep);
+  setInterval(function(){ if(pending.length) sweep(); }, 1200);
+  queueSweep();
 
   /* CS2 username: letter reveal + crosshair settle, once, on scroll into view */
   var username = document.querySelector("[data-username]");
@@ -768,14 +788,18 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   scenes.forEach(function(s){ lightIO.observe(s); });
 
   /* --- progress hairline --- */
-  var bar = document.getElementById("progress"), ticking = false;
+  var bar = document.getElementById("progress"), barCur = 0, barTarget = 0, barRaf = 0;
+  function barFrame(){
+    barCur += (barTarget - barCur) * .12;
+    if(Math.abs(barTarget - barCur) < .0005){ barCur = barTarget; barRaf = 0; }
+    else barRaf = requestAnimationFrame(barFrame);
+    bar.style.transform = "scaleX(" + barCur + ")";
+  }
   addEventListener("scroll", function(){
-    if(ticking) return; ticking = true;
-    requestAnimationFrame(function(){
-      var h = document.documentElement;
-      bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
-      ticking = false;
-    });
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    barTarget = max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
+    if(reduced){ barCur = barTarget; bar.style.transform = "scaleX(" + barCur + ")"; }
+    else if(!barRaf) barRaf = requestAnimationFrame(barFrame);
   }, {passive: true});
 
   /* --- GSAP scroll choreography (graceful without CDN) --- */
@@ -783,18 +807,18 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     gsap.registerPlugin(ScrollTrigger);
     /* curtain sweep out of the hero */
     gsap.to("#curtain", {xPercent: -215, ease: "none",
-      scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: .6}});
+      scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: .9}});
     gsap.to("#hero .inner", {yPercent: -16, opacity: .25, ease: "none",
-      scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: .6}});
+      scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: .9}});
     gsap.fromTo("#hero .bg", {scale: 1.12}, {scale: 1, ease: "none",
-      scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: .6}});
+      scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: .9}});
     /* fabric band drifts across About */
     gsap.fromTo("[data-fabric]", {xPercent: -14}, {xPercent: 14, ease: "none",
-      scrollTrigger: {trigger: "#about", start: "top bottom", end: "bottom top", scrub: .8}});
+      scrollTrigger: {trigger: "#about", start: "top bottom", end: "bottom top", scrub: 1}});
     /* parallax scene backgrounds */
     document.querySelectorAll("[data-parallax]").forEach(function(img){
       gsap.fromTo(img, {yPercent: -4}, {yPercent: 4, ease: "none",
-        scrollTrigger: {trigger: img.closest(".scene"), start: "top bottom", end: "bottom top", scrub: .8}});
+        scrollTrigger: {trigger: img.closest(".scene"), start: "top bottom", end: "bottom top", scrub: 1}});
     });
 
     /* harvest: walk under the tree, reach, pick the pear */
@@ -811,7 +835,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     }
     var harvestTl = gsap.timeline({
       scrollTrigger: {trigger: "#harvest", start: "top top", end: "+=175%",
-        pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true}
+        pin: true, scrub: .9, anticipatePin: 1, invalidateOnRefresh: true}
     });
     harvestTl
       .fromTo(".picker-wrap", {x: function(){ return -innerWidth * .98; }, rotation: 0},
@@ -851,7 +875,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   var cv = document.getElementById("particles"), ctx = cv.getContext("2d");
   var W, H, parts = [], running = !reduced;
   function resize(){
-    var dpr = Math.min(devicePixelRatio || 1, 1.5);
+    var dpr = Math.min(devicePixelRatio || 1, 1.25);
     W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     cv.style.width = W + "px"; cv.style.height = H + "px";
@@ -862,7 +886,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     return {x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 3.2,
       s: .25 + Math.random() * .8, ph: Math.random() * 6.28, rot: Math.random() * 6.28};
   }
-  for(var i = 0; i < 64; i++) parts.push(spawn());
+  for(var i = 0; i < 44; i++) parts.push(spawn());
   var stars = [];
   for(var j = 0; j < 26; j++) stars.push({x: Math.random(), y: Math.random() * .8, r: .8 + Math.random() * 1.8, ph: Math.random() * 6.28});
   var t = 0;
@@ -870,6 +894,7 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     if(!running) return;
     t += .016;
     ctx.clearRect(0, 0, W, H);
+    if(mode === "none"){ requestAnimationFrame(frame); return; }
     if(mode === "stars"){
       ctx.strokeStyle = "rgba(255,255,255,.34)"; ctx.lineWidth = 1; ctx.beginPath();
       stars.forEach(function(s, i){
