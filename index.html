@@ -9,7 +9,8 @@
 <meta property="og:title" content="mars.">
 <meta property="og:description" content="LL.B · Builder · Mars Ai Assistant 🔥">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8c4 10-8 14-14 24C28 45 24 58 30 74c5 13 16 18 20 18s15-5 20-18c6-16 2-29-6-42C58 22 46 18 50 8z' fill='%23d9a441'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts.css">
+<!-- RELEASE VERSION: bump ?v= on fonts.css/assets.js/vendor.js EVERY release, or phones serve stale cached assets against new HTML (Harvest bug, 2026-12-23). -->
+<link rel="stylesheet" href="fonts.css?v=20261223-v3">
 <style>
 :root{
   --blue:#0057d9; --blue2:#0a6cff; --deep:#003d99; --cream:#f7f2e7; --paper:#fbf8f1;
@@ -28,7 +29,12 @@ a{color:inherit;text-decoration:none}
 header{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;
   padding:calc(14px + env(safe-area-inset-top)) 18px 10px;pointer-events:none}
 header>*{pointer-events:auto}
-.logo{font-family:var(--serif);font-size:26px;line-height:1;color:#fff;mix-blend-mode:difference}
+.logo{font-family:var(--serif);font-size:26px;line-height:1;color:#fff;transition:color .45s ease}
+/* light scenes (cream/parchment): chrome turns ink — mix-blend inside the fixed
+   header's stacking context never blended with the page, leaving white-on-cream */
+body.on-light .logo,body.on-light #counter{color:var(--ink)}
+body.on-light .frame i{background:rgba(16,20,24,.4)}
+body.on-light .frame b{color:var(--ink)}
 .logo b{font-weight:500}
 .pill{display:inline-flex;align-items:center;gap:7px;background:#0a0a0a;color:#fff;border-radius:999px;
   padding:9px 16px;font-size:10px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;
@@ -37,7 +43,7 @@ header>*{pointer-events:auto}
 .pill .arr{font-size:11px;letter-spacing:0}
 #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:70}
 #counter{position:fixed;left:18px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;
-  font-size:10px;letter-spacing:.3em;color:#fff;mix-blend-mode:difference}
+  font-size:10px;letter-spacing:.3em;color:#fff;transition:color .45s ease}
 #particles{position:fixed;inset:0;z-index:40;pointer-events:none}
 
 /* technical grid frame */
@@ -171,10 +177,15 @@ h2{font-size:clamp(42px,11.5vw,96px)}
   border:1px solid rgba(120,90,40,.5);outline:10px solid rgba(255,255,255,.35);box-shadow:0 30px 60px rgba(90,65,15,.3)}
 .pear-plan img{width:100%;height:100%;object-fit:cover;object-position:30% 48%;transform:scale(1.7)}
 .steps{display:grid;gap:0;border-top:1px solid rgba(120,90,40,.4);margin-top:10px}
-.steps div{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:18px 2px;border-bottom:1px solid rgba(120,90,40,.4)}
-.steps i{font-family:var(--script);font-size:34px;color:#9a742a;line-height:1}
-.steps b{font-family:var(--serif);font-weight:500;font-size:25px;display:block}
-.steps p{font-size:13px;line-height:1.65;opacity:.82;margin-top:3px}
+/* >div only: plain .steps div also matched the inner title/body wrapper,
+   squeezing titles into the 52px numeral column (overlap bug, 2026-12-23) */
+.steps>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;
+  padding:18px 6px 18px 12px;border-bottom:1px solid rgba(120,90,40,.4)}
+.steps i{font-family:var(--script);font-size:32px;color:#9a742a;line-height:1.15;
+  white-space:nowrap;padding-left:4px}
+.steps>div>div{min-width:0}
+.steps b{font-family:var(--serif);font-weight:500;font-size:25px;display:block;white-space:nowrap;line-height:1.15}
+.steps p{font-size:13px;line-height:1.65;opacity:.82;margin-top:4px}
 
 /* 10 games */
 #games{justify-content:flex-end}
@@ -215,7 +226,16 @@ details .soon{font-family:var(--script);font-size:27px;color:#ffe2a1}
 
 
 /* 13 harvest — walk under the tree, pick the pear */
-#harvest{padding:0;min-height:100svh;background:var(--blue)}
+/* painted fallback: canopy + sky + ground, so the scene is never flat blue
+   even before/without the tree artwork */
+#harvest{padding:0;min-height:100svh;background:
+  radial-gradient(ellipse 90% 34% at 18% -6%,#3f6d24 0 42%,rgba(63,109,36,.55) 62%,transparent 78%),
+  radial-gradient(ellipse 70% 28% at 88% -8%,#2f5a1e 0 40%,rgba(47,90,30,.5) 60%,transparent 76%),
+  radial-gradient(circle at 12% 8%,#d9a441 0 14px,transparent 15px),
+  radial-gradient(circle at 30% 4%,#eec25e 0 11px,transparent 12px),
+  radial-gradient(circle at 82% 6%,#d9a441 0 13px,transparent 14px),
+  linear-gradient(180deg,#0a6cff 0%,var(--blue) 46%,#7db8e8 78%,#cbb98d 92%,#a98f5f 100%)}
+img[data-asset]:not([src]){opacity:0}
 #harvest .bg{object-position:50% 50%}
 #harvest .veil{background:linear-gradient(180deg,rgba(0,42,112,.55),transparent 34%),linear-gradient(0deg,rgba(0,40,110,.34),transparent 30%)}
 #harvest .fg{position:absolute;z-index:2;top:-6%;left:-12%;width:124%;height:36%;object-fit:cover;object-position:50% 0;
@@ -267,8 +287,8 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
   .feat{grid-template-columns:repeat(4,1fr)}
   .halves{max-width:880px;margin-left:auto;margin-right:auto;gap:34px}
   .steps{grid-template-columns:repeat(4,1fr)}
-  .steps div{grid-template-columns:1fr;border-bottom:0;border-right:1px solid rgba(120,90,40,.4);padding:22px}
-  .steps div:last-child{border-right:0}
+  .steps>div{grid-template-columns:1fr;border-bottom:0;border-right:1px solid rgba(120,90,40,.4);padding:22px}
+  .steps>div:last-child{border-right:0}
   .faq-list{grid-template-columns:1fr 1fr;max-width:1020px}
   .glass-grid{grid-template-columns:1fr 1fr;max-width:900px;margin-left:auto;width:72%}
   #contact .figure{left:-6%;width:46%;height:88%}
@@ -514,13 +534,13 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 
 <!-- 13 HARVEST — walk under the tree, pick the pear -->
 <section class="scene" id="harvest" data-particles="leaves">
-  <img class="bg" data-asset="tree" data-harvest-bg alt="Golden pear tree canopy framing a blue sky above marble steps" loading="lazy">
+  <img class="bg" data-asset="tree" data-harvest-bg data-eager alt="Golden pear tree canopy framing a blue sky above marble steps" loading="eager">
   <div class="veil"></div>
-  <img class="fg" data-asset="canopy" data-harvest-fg alt="" loading="lazy" aria-hidden="true">
+  <img class="fg" data-asset="canopy" data-harvest-fg data-eager alt="" loading="eager" aria-hidden="true">
   <div class="pear-halo" aria-hidden="true"></div>
   <div class="picker-wrap" aria-hidden="true">
     <div class="shadow"></div>
-    <img data-asset="picker" alt="" loading="lazy" width="597" height="1000">
+    <img data-asset="picker" data-eager alt="" loading="eager" width="597" height="1000">
   </div>
   <div class="pear-drop" aria-hidden="true">
     <svg viewBox="0 0 100 132" role="img" aria-label="Golden pear">
@@ -569,8 +589,8 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
 </section>
 </main>
 
-<script src="assets.js"></script>
-<script src="vendor.js"></script>
+<script src="assets.js?v=20261223-v3"></script>
+<script src="vendor.js?v=20261223-v3"></script>
 <script>
 (function(){
   "use strict";
@@ -591,10 +611,27 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
       imgIO.unobserve(img);
     });
   }, {rootMargin: "700px 0px"});
+  function assign(img){ var src = assetFor(img); if(src && !img.src) img.src = src; return !!img.src; }
   document.querySelectorAll("img[data-asset]").forEach(function(img){
-    if(img.getAttribute("fetchpriority") === "high"){ img.src = assetFor(img); }
+    /* hero + pinned Harvest scene: assign now, never wait on the observer —
+       a pinned scene's spacer can keep it outside the observer margin */
+    if(img.getAttribute("fetchpriority") === "high" || img.hasAttribute("data-eager")) assign(img);
     else imgIO.observe(img);
   });
+  /* stale-cache self-heal: if any artwork key is missing (old assets.js served
+     against new HTML), reload assets.js once cache-busted and reassign */
+  var missing = Array.prototype.some.call(document.querySelectorAll("img[data-asset]"),
+    function(img){ return !assetFor(img); });
+  if(missing){
+    var retry = document.createElement("script");
+    retry.src = "assets.js?v=20261223-v3&retry=" + Date.now();
+    retry.onload = function(){
+      document.querySelectorAll("img[data-asset]").forEach(function(img){
+        if(img.hasAttribute("data-eager") || img.getAttribute("fetchpriority") === "high") assign(img);
+      });
+    };
+    document.head.appendChild(retry);
+  }
 
   /* --- reveals + scene counter + particle mode --- */
   var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
@@ -614,6 +651,17 @@ footer{position:relative;z-index:3;margin-top:40px;font-size:9px;letter-spacing:
     });
   }, {threshold: .45});
   scenes.forEach(function(s){ sceneIO.observe(s); });
+
+  /* chrome colour follows the scene at screen centre, so the logo/counter
+     never sit ink-on-dark or white-on-parchment during transitions */
+  var lightIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      document.body.classList.toggle("on-light",
+        e.target.classList.contains("cream") || e.target.id === "journey");
+    });
+  }, {rootMargin: "-40% 0px -55% 0px"});
+  scenes.forEach(function(s){ lightIO.observe(s); });
 
   /* --- progress hairline --- */
   var bar = document.getElementById("progress"), ticking = false;
