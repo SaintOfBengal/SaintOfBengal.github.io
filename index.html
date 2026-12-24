@@ -6,7 +6,7 @@
 <title>Mars — LL.B · Builder of Mars Ai Assistant 🔥</title>
 <meta name="description" content="Mars — Asif Iqbal. LL.B, builder of Mars Ai Assistant and its Mini App. A small universe, grown by hand.">
 <!-- RELEASE VERSION: bump ?v= on fonts.css/assets.js/vendor.js EVERY release, or phones serve stale cached assets against new HTML. -->
-<link rel="stylesheet" href="fonts.css?v=20261223-v12">
+<link rel="stylesheet" href="fonts.css?v=20261224-v13">
 <style>
 :root{
   --blue:#0a5cff; --deep:#063a9e; --ink:#101418; --cream:#f6efe2;
@@ -15,6 +15,11 @@
   --script:"Pinyon Script",cursive;
   --sans:"Nunito",system-ui,sans-serif;
   --caps:"Archivo",system-ui,sans-serif;
+  /* V2.00 readable type scale (phone first) */
+  --body:15.5px; --tiny:14px; --micro:10.5px;
+  --head:clamp(34px,9.8vw,50px);
+  --pill:11px; --logo:21px; --chrome:11px;
+  --skill:20px; --faq:13.5px; --cardb:20px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:auto;overscroll-behavior-y:none}
@@ -40,15 +45,15 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 
 /* ---------- text beats ---------- */
 .beat{position:absolute;z-index:5;opacity:0;visibility:hidden}
-.micro{font-family:var(--caps);font-size:8.5px;font-weight:600;letter-spacing:.3em;opacity:.88;text-transform:uppercase}
+.micro{font-family:var(--caps);font-size:var(--micro);font-weight:600;letter-spacing:.3em;opacity:.88;text-transform:uppercase}
 h1,h2{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:.01em}
-.head{font-size:clamp(23px,6.2vw,37px)}
+.head{font-size:var(--head)}
 .script{font-family:var(--script);font-weight:400;font-size:1.28em;line-height:.8}
-.body{font-family:var(--caps);font-size:11.5px;line-height:1.65;font-weight:400;max-width:262px}
-.tiny{font-family:var(--caps);font-size:10px;line-height:1.7;font-weight:400;max-width:236px}
+.body{font-family:var(--caps);font-size:var(--body);line-height:1.6;font-weight:400;max-width:19em}
+.tiny{font-family:var(--caps);font-size:var(--tiny);line-height:1.65;font-weight:400;max-width:18em}
 .pill{display:inline-flex;align-items:center;gap:6px;background:#0a0a0a;color:#fff;
-  font-family:var(--caps);font-size:8.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
-  padding:6px 11px;border-radius:999px}
+  font-family:var(--caps);font-size:var(--pill);font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  padding:.65em 1.15em;border-radius:999px}
 .pill.ghost{background:transparent;border:1px solid rgba(255,255,255,.65)}
 .dark-text{color:var(--ink)}
 .shadow{text-shadow:0 1px 6px rgba(0,20,70,.25)}
@@ -70,7 +75,9 @@ h1,h2{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:.
   .p-topleft{left:6%;top:16%}
   .p-rightcol{right:12%}
   .p-rightmid{right:8%;max-width:34%}
-  .body{font-size:12.5px}.tiny{font-size:11px}
+  .scene[data-label="The Tools"] .cloud{top:auto!important;bottom:9%;right:9%!important}
+  :root{--body:15px;--tiny:13.5px;--micro:10px;--head:clamp(38px,3.6vw,52px);
+    --pill:10.5px;--logo:20px;--chrome:10.5px;--skill:19px;--faq:14px;--cardb:19px}
 }
 
 /* ---------- chrome ---------- */
@@ -81,12 +88,12 @@ h1,h2{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:.
 #frame i:nth-child(4){right:0;bottom:10%;transform:translate(50%,50%)}
 header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px;pointer-events:none}
 header a,header span{pointer-events:auto}
-.logo{font-family:var(--serif);font-size:17px;opacity:.92;line-height:1}
+.logo{font-family:var(--serif);font-size:var(--logo);opacity:.92;line-height:1}
 .hdr-right{display:flex;gap:8px;align-items:center}
-.ver{font-family:var(--caps);font-size:8px;opacity:.85;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-  border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:5px 9px;background:rgba(6,40,110,.18)}
-#counter{position:fixed;left:20px;bottom:18px;z-index:50;font-family:var(--caps);font-size:8.5px;letter-spacing:.3em;opacity:.55}
-#scenelabel{position:fixed;right:20px;bottom:18px;z-index:50;font-family:var(--caps);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;text-align:right;opacity:.55}
+.ver{font-family:var(--caps);font-size:calc(var(--pill)*.95);opacity:.85;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:.55em 1em;background:rgba(6,40,110,.18)}
+#counter{position:fixed;left:20px;bottom:18px;z-index:50;font-family:var(--caps);font-size:var(--chrome);letter-spacing:.3em;opacity:.78}
+#scenelabel{position:fixed;right:20px;bottom:18px;z-index:50;font-family:var(--caps);font-size:var(--chrome);letter-spacing:.3em;text-transform:uppercase;text-align:right;opacity:.78}
 #progress{position:fixed;top:0;left:0;height:1px;opacity:.8;background:var(--gold);width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:60}
 body.on-light{color:var(--ink)}
 body.on-light #frame{border-color:rgba(16,20,24,.35)}
@@ -103,7 +110,7 @@ header,#counter,#scenelabel{transition:color .5s}
 #splitBlue{position:absolute;inset:0;background:radial-gradient(ellipse 34% 90% at 50% 45%,#3d8bff 0,#0d63ff 55%,#0a4fe0 100%);opacity:0}
 
 /* painted halftone cloud sprite */
-.cloud{position:absolute;width:158px;pointer-events:none;opacity:.96}
+.cloud{position:absolute;width:clamp(170px,42vw,230px);pointer-events:none;opacity:.96}
 #cloudZoom{position:absolute;inset:-30%;z-index:6;opacity:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(140,205,255,.9),rgba(70,160,255,.9) 55%,rgba(30,120,245,.92))}
 #cloudZoom img{position:absolute;pointer-events:none}
@@ -116,31 +123,31 @@ header,#counter,#scenelabel{transition:color .5s}
 
 /* skills column */
 .skills{list-style:none}
-.skills li{font-family:var(--serif);font-size:16px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.28)}
-.skills li span{display:block;font-family:var(--caps);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.skills li{font-family:var(--serif);font-size:var(--skill);padding:.32em 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.skills li span{display:block;font-family:var(--caps);font-size:var(--micro);letter-spacing:.3em;text-transform:uppercase;opacity:.75}
 .ticks{position:absolute;right:4%;top:30%;height:42%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
 .ticks i{display:block;height:1px;background:rgba(255,255,255,.7)}
 .ticks i:nth-child(odd){width:14px}.ticks i:nth-child(even){width:7px}
 
 /* journey tiny list */
 .journey{list-style:none;margin-top:14px}
-.journey li{padding:6px 0;border-bottom:1px solid rgba(16,20,24,.18);font-family:var(--caps);font-size:11px;font-weight:400}
-.journey b{font-family:var(--script);font-weight:400;font-size:19px;color:#9a741f;margin-right:8px}
-.journey .jt{font-family:var(--serif);font-size:16px;margin-right:6px}
+.journey li{padding:.45em 0;border-bottom:1px solid rgba(16,20,24,.18);font-family:var(--caps);font-size:calc(var(--tiny)*1.04);line-height:1.45;font-weight:400}
+.journey b{font-family:var(--script);font-weight:400;font-size:1.45em;color:#9a741f;margin-right:8px}
+.journey .jt{font-family:var(--serif);font-size:1.3em;margin-right:6px}
 
 /* faq columns */
-.faqcols{display:flex;gap:30px;justify-content:center;margin-top:26px;text-align:left}
+.faqcols{display:flex;gap:2em;justify-content:center;margin-top:1.8em;text-align:left;font-size:var(--faq)}
 .faqcols .col{max-width:42%}
-.faqcols h3{font-family:var(--caps);font-size:8px;letter-spacing:.28em;text-transform:uppercase;opacity:.85;margin-bottom:7px}
-.faqcols p{font-family:var(--caps);font-size:9.5px;line-height:1.75;font-weight:400;opacity:.94}
-@media(min-width:900px){.faqcols .col{max-width:230px}.faqcols p{font-size:10.5px}}
+.faqcols h3{font-family:var(--caps);font-size:calc(var(--micro)*.95);letter-spacing:.28em;text-transform:uppercase;opacity:.9;margin-bottom:.7em}
+.faqcols p{font-family:var(--caps);font-size:var(--faq);line-height:1.65;font-weight:400;opacity:.96}
+@media(min-width:900px){.faqcols .col{max-width:19em}}
 
 /* contact glass (reference form cards) */
-.cards{position:absolute;right:7%;top:32%;width:min(262px,58vw);display:flex;flex-direction:column;gap:10px;z-index:5}
-.card{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-radius:14px;
+.cards{position:absolute;right:7%;top:32%;width:min(320px,66vw);display:flex;flex-direction:column;gap:.6em;z-index:5;font-size:var(--cardb)}
+.card{display:flex;justify-content:space-between;align-items:center;padding:.75em .9em;border-radius:14px;
   background:rgba(16,70,180,.22);border:1px solid rgba(255,255,255,.45)}
-.card span{display:block;font-family:var(--caps);font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
-.card b{font-family:var(--serif);font-size:16px;font-weight:500}
+.card span{display:block;font-family:var(--caps);font-size:var(--micro);letter-spacing:.28em;text-transform:uppercase;opacity:.8}
+.card b{font-family:var(--serif);font-size:var(--cardb);font-weight:500}
 @media(min-width:900px){.cards{right:9%;top:32%}}
 
 /* constellation */
@@ -158,7 +165,7 @@ header,#counter,#scenelabel{transition:color .5s}
 #crosshair:before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
 #crosshair:after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
 #crosshair i{position:absolute;inset:12px;border:2px solid var(--orange);border-radius:50%}
-#scope{position:absolute;right:7%;bottom:13%;width:min(300px,58vw);aspect-ratio:16/10;object-fit:cover;
+#scope{position:absolute;right:7%;bottom:13%;width:min(320px,62vw);aspect-ratio:16/10;object-fit:cover;
   border-radius:16px;border:1px solid rgba(255,170,90,.55);opacity:0;visibility:hidden;z-index:5}
 @media(min-width:900px){#scope{right:8%;bottom:15%;width:340px}}
 
@@ -171,14 +178,14 @@ header,#counter,#scenelabel{transition:color .5s}
 /* final */
 #finalLogo{position:absolute;left:50%;top:19%;transform:translateX(-50%);text-align:center;z-index:5;opacity:0;visibility:hidden;width:94%}
 #finalLogo .word{font-family:var(--caps);font-weight:800;font-size:clamp(54px,16vw,124px);letter-spacing:-.045em;line-height:.95}
-#finalLogo .cloud{left:50%;top:-46px;width:88px;transform:translateX(-92%);z-index:-1}
+#finalLogo .cloud{left:50%;top:-58px;width:110px;transform:translateX(-92%);z-index:-1}
 #finalLinks{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);display:flex;gap:10px;z-index:5;opacity:0;visibility:hidden;white-space:nowrap}
 
 #grain{position:fixed;inset:-40px;z-index:45;pointer-events:none;opacity:.04;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
 body.static #grain{display:none}
 /* scroll cue */
-#cue{position:absolute;right:34px;bottom:64px;z-index:5;font-family:var(--caps);font-size:9px;letter-spacing:.34em;
+#cue{position:absolute;right:34px;bottom:64px;z-index:5;font-family:var(--caps);font-size:var(--chrome);letter-spacing:.34em;
   text-transform:uppercase;writing-mode:vertical-rl;opacity:.85}
 
 
@@ -196,14 +203,59 @@ body.static #grain{display:none}
     mask-image:linear-gradient(90deg,transparent,#000 14%),linear-gradient(0deg,transparent,#000 9%);
     mask-composite:intersect}
   .scene[data-label="The Plan"] .beat{left:7%;right:7%;top:auto;bottom:8.5%;max-width:none}
-  .scene[data-label="The Plan"] .journey li{font-size:11.5px;padding:4px 0}
-  .scene[data-label="The Tools"] .cloud{top:auto!important;bottom:13%;right:10%}
+  .scene[data-label="The Plan"] .journey li{font-size:calc(var(--tiny)*1.02);padding:.35em 0}
+  .scene[data-label="The Tools"] .cloud{top:auto!important;bottom:13%;right:10%!important}
   #finalLinks{bottom:15%}
   .p-hero{max-width:66%}
   .scene[data-label="Off The Clock"] .shot{
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%);
     mask-image:linear-gradient(90deg,transparent,#000 10%)}
   .faqcols .col{max-width:44%}
+}
+/* phone desktop-mode: wide CSS viewport on a small physical screen */
+@media(min-width:900px) and (pointer:coarse) and (min-resolution:2.5dppx){
+  :root{--body:34px;--tiny:30px;--micro:22px;--head:clamp(72px,9.8vw,110px);
+    --pill:24px;--logo:46px;--chrome:24px;--skill:42px;--faq:30px;--cardb:42px}
+  header{padding:38px 44px}
+  #frame{inset:26px}
+  #counter{left:44px;bottom:40px}
+  #scenelabel{right:44px;bottom:40px}
+  #cue{right:70px;bottom:140px}
+  .cloud{width:360px}
+  .faqcols .col{max-width:15em}
+  .cards{width:min(640px,64vw)}
+  #scope{width:620px}
+  #cs2name{font-size:11vw}
+  #crosshair{width:110px;height:110px;margin:-55px 0 0 -55px}
+  #pear{left:calc(31.5vw - 36px);width:150px}
+  #finalLogo .word{font-size:17vw}
+  #finalLogo .cloud{top:-120px;width:230px}
+  .p-hero{top:23%;max-width:52%}
+  .p-lowleft{bottom:7.5%}
+  .scene[data-label="The Tools"] .cloud{top:auto!important;bottom:8%;right:8%!important}
+  .scene[data-label="The Curtain"] .shot{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);
+    mask-image:linear-gradient(90deg,transparent,#000 12%)}
+  .scene[data-label="The Plan"] .beat{top:16%;right:7%;max-width:42%}
+  .cards{top:44%}
+}
+/* phone desktop-mode, short viewport: scale by height too */
+@media(min-width:900px) and (pointer:coarse) and (min-resolution:2.5dppx) and (max-height:900px){
+  :root{--body:24px;--tiny:21px;--micro:16px;--head:clamp(52px,7vw,68px);
+    --pill:17px;--logo:32px;--chrome:17px;--skill:26px;--faq:19px;--cardb:30px}
+  header{padding:26px 32px}
+  .p-hero{top:19%}
+  .cards{width:min(460px,52vw);top:36%}
+  #scope{width:440px}
+  .cloud{width:260px}
+  #cs2name{font-size:8.5vw}
+  #finalLogo .word{font-size:13vw}
+  #finalLogo .cloud{top:-84px;width:170px}
+  .p-leftmid{top:28%}
+  .p-rightcol{top:10%}
+  .scene[data-label="The Tools"] .cloud{bottom:7%;right:38%!important}
+  .p-centretop{top:5%}
+  .scene[data-label="The Plan"] .beat{top:9%}
 }
 /* reduced motion / no-js static fallback */
 body.static{overflow-x:hidden}
@@ -221,7 +273,7 @@ body.static #picker{left:6%}
 <header>
   <a class="logo" href="#" id="logoTop" aria-label="Mars — back to top">m.</a>
   <div class="hdr-right">
-    <span class="ver">Portfolio V1.90</span>
+    <span class="ver">Portfolio V2.00</span>
     <a class="pill" href="https://t.me/zevax" target="_blank" rel="noopener">Say hello ↗</a>
   </div>
 </header>
@@ -278,7 +330,7 @@ body.static #picker{left:6%}
       <p class="micro">My partner in crime</p>
       <h2 class="head" style="margin-top:10px">StarOs 🌠 builds<br>right beside <span class="script">me.</span></h2>
       <p class="tiny" style="margin-top:12px">My assistant and building partner. Every feature, every fix, every 3am idea — we go through it together. Nothing ships unchecked.</p>
-      <p class="tiny" style="margin-top:10px;font-family:var(--serif);font-size:16px">“Best work, always. No shortcuts.”</p>
+      <p class="tiny" style="margin-top:10px;font-family:var(--serif);font-size:calc(var(--tiny)*1.45)">“Best work, always. No shortcuts.”</p>
     </div>
   </section>
 
@@ -364,7 +416,7 @@ body.static #picker{left:6%}
     <div class="beat shadow" data-beat="cs2Name" style="left:7%;top:36%">
       <div id="cs2name" aria-label="Aura×Farmer"><span class="ch">A</span><span class="ch">u</span><span class="ch">r</span><span class="ch">a</span><span class="ch x" id="cs2x">×</span><span class="ch">F</span><span class="ch">a</span><span class="ch">r</span><span class="ch">m</span><span class="ch">e</span><span class="ch">r</span></div>
       <div id="crosshair" aria-hidden="true"><i></i></div>
-      <p class="tiny" style="margin-top:14px;max-width:320px">This is me in CS2. I queue up, hold my angles, respect the economy — mostly. The patience from building stuff helps more than you&rsquo;d think.</p>
+      <p class="tiny" style="margin-top:14px;max-width:23em">This is me in CS2. I queue up, hold my angles, respect the economy — mostly. The patience from building stuff helps more than you&rsquo;d think.</p>
       <p class="tiny" style="margin-top:10px">Game — Counter-Strike 2 · Player — Aura×Farmer · Mode — Competitive, mostly</p>
     </div>
     <img id="scope" data-asset="scope" alt="Gloved hands holding a scoped rifle over a desert site">
@@ -453,7 +505,7 @@ body.static #picker{left:6%}
 
 </main>
 
-<script src="vendor.js?v=20261223-v12"></script>
+<script src="vendor.js?v=20261224-v13"></script>
 <script>
 (function(){
   "use strict";
@@ -492,7 +544,7 @@ body.static #picker{left:6%}
   var CHUNKS = ["assets.js","assets2.js","assets3.js"];
   function loadChunk(name, attempt){
     var s = document.createElement("script");
-    s.src = name + "?v=20261223-v12" + (attempt ? "&retry=" + attempt + "-" + Date.now() : "");
+    s.src = name + "?v=20261224-v13" + (attempt ? "&retry=" + attempt + "-" + Date.now() : "");
     s.onload = function(){ assignWindow(curIdx); };
     s.onerror = function(){ if(attempt < 4) setTimeout(function(){ loadChunk(name, attempt+1); }, 700*(attempt+1)); };
     document.head.appendChild(s);
